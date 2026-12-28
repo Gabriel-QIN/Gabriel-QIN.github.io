@@ -4,11 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zhaohui (Gabriel) Qin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF8F5' stroke='%23E6DFD6' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' font-weight='600' fill='%23B4533C' text-anchor='middle'%3EZQ%3C/text%3E%3C/svg%3E" />
 
   <!-- Fonts: Newsreader (Editorial Serif), Inter (Body Sans), JetBrains Mono, Noto Serif/Sans SC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('zq_luka_theme');
+        var isDark = stored ? stored === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -58,7 +69,7 @@
       }
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: none;
       }
     }
     .fade-up {
@@ -108,12 +119,6 @@
       width: 10px;
     }
 
-    /* Crisp Nature Reviews figure typography */
-    .nature-svg text {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      user-select: none;
-    }
-
     /* Smooth carousel track */
     .carousel-track {
       display: flex;
@@ -139,13 +144,13 @@
   <!-- Minimal Warm Top Bar (Luka Template Header) -->
   <header class="sticky top-0 z-40 bg-paper/85 dark:bg-paperDark/85 backdrop-blur-md border-b border-line/80 dark:border-lineDark/80">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
-      <a href="#top" class="font-serif text-lg font-medium tracking-tight text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_name">
+      <a href="#top" class="shrink-0 whitespace-nowrap font-serif text-lg font-medium tracking-tight text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_name">
         Zhaohui (Gabriel) Qin
       </a>
 
-      <!-- Mobile quick links -->
-      <div class="flex items-center gap-3 sm:gap-4">
-        <nav class="hidden sm:flex lg:hidden items-center gap-4 text-xs font-medium text-muted dark:text-mutedDark">
+      <!-- Tablet quick links -->
+      <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+        <nav class="hidden md:flex lg:hidden items-center gap-3 text-xs font-medium text-muted dark:text-mutedDark whitespace-nowrap overflow-x-auto thin-scroll">
           <a href="#about" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_about">About</a>
           <a href="#news" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_news">News</a>
           <a href="#research" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_research">Research</a>
@@ -156,7 +161,7 @@
           <a href="#awards" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_awards">Awards</a>
         </nav>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 shrink-0">
           <!-- Language Toggle -->
           <button id="langToggle" type="button" aria-label="Switch language"
             class="h-8 px-2.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark text-xs font-mono text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors cursor-pointer">
@@ -177,6 +182,18 @@
         </div>
       </div>
     </div>
+
+    <!-- Mobile / narrow-tablet horizontal quick-nav strip -->
+    <nav class="flex md:hidden items-center gap-4 overflow-x-auto thin-scroll px-5 h-9 border-t border-line/60 dark:border-lineDark/60 text-xs font-medium text-muted dark:text-mutedDark whitespace-nowrap">
+      <a href="#about" class="hover:text-accent dark:hover:text-accentDark transition-colors shrink-0" data-i18n="nav_about">About</a>
+      <a href="#news" class="hover:text-accent dark:hover:text-accentDark transition-colors shrink-0" data-i18n="nav_news">News</a>
+      <a href="#research" class="hover:text-accent dark:hover:text-accentDark transition-colors shrink-0" data-i18n="nav_research">Research</a>
+      <a href="#publications" class="hover:text-accent dark:hover:text-accentDark transition-colors shrink-0" data-i18n="nav_publications">Publications</a>
+      <a href="#education" class="hover:text-accent dark:hover:text-accentDark transition-colors shrink-0" data-i18n="nav_education">Education</a>
+      <a href="#experience" class="hover:text-accent dark:hover:text-accentDark transition-colors shrink-0" data-i18n="nav_experience">Experience</a>
+      <a href="#software" class="hover:text-accent dark:hover:text-accentDark transition-colors shrink-0" data-i18n="nav_software">Software</a>
+      <a href="#awards" class="hover:text-accent dark:hover:text-accentDark transition-colors shrink-0" data-i18n="nav_awards">Awards</a>
+    </nav>
   </header>
 
   <!-- Luka Two-Column Academic Layout -->
@@ -472,7 +489,7 @@
           <div class="rounded-xl bg-surface/70 dark:bg-surfaceDark/70 border border-line/80 dark:border-lineDark divide-y divide-line/70 dark:divide-lineDark">
             <div class="p-4 flex items-start sm:items-center gap-4">
               <a href="https://www.henau.edu.cn/" target="_blank" rel="noopener noreferrer"
-                class="w-11 h-11 rounded-xl bg-white border border-line dark:border-lineDark p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs hover:border-accent/60 transition-colors">
+                class="w-11 h-11 rounded-xl bg-white border border-line dark:border-lineDark p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-sm hover:border-accent/60 transition-colors">
                 <img src="assets/logo-hau.png" alt="Henan Agricultural University" class="w-full h-full object-contain" />
               </a>
               <div class="flex-1 min-w-0 space-y-0.5">
@@ -494,7 +511,7 @@
             </div>
             <div class="p-4 flex items-start sm:items-center gap-4">
               <a href="https://www.henau.edu.cn/" target="_blank" rel="noopener noreferrer"
-                class="w-11 h-11 rounded-xl bg-white border border-line dark:border-lineDark p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs hover:border-accent/60 transition-colors">
+                class="w-11 h-11 rounded-xl bg-white border border-line dark:border-lineDark p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-sm hover:border-accent/60 transition-colors">
                 <img src="assets/logo-hau.png" alt="Henan Agricultural University" class="w-full h-full object-contain" />
               </a>
               <div class="flex-1 min-w-0 space-y-0.5">
@@ -526,7 +543,7 @@
           <div class="rounded-xl bg-surface/70 dark:bg-surfaceDark/70 border border-line/80 dark:border-lineDark divide-y divide-line/70 dark:divide-lineDark">
             <div class="p-4 flex items-start sm:items-center gap-4">
               <a href="https://www.baafs.net.cn/" target="_blank" rel="noopener noreferrer"
-                class="w-11 h-11 rounded-xl bg-white border border-line dark:border-lineDark p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs hover:border-accent/60 transition-colors">
+                class="w-11 h-11 rounded-xl bg-white border border-line dark:border-lineDark p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-sm hover:border-accent/60 transition-colors">
                 <img src="assets/logo-baafs.png" alt="Beijing Academy of Agriculture and Forestry Sciences" class="w-full h-full object-contain" />
               </a>
               <div class="flex-1 min-w-0 space-y-0.5">
@@ -810,9 +827,6 @@
       <div class="flex items-center justify-between px-5 py-3.5 border-b border-line dark:border-lineDark">
         <h3 id="lightboxTitle" class="font-serif text-base font-semibold text-ink dark:text-inkDark">Figure</h3>
         <div class="flex items-center gap-3">
-          <button id="lightboxDownloadBtn" type="button" class="px-2.5 py-1 rounded-md bg-surfaceSubtle dark:bg-surfaceSubtleDark font-mono text-xs font-medium text-accent dark:text-accentDark hover:opacity-85 cursor-pointer">
-            ↓ PNG
-          </button>
           <button id="closeFigureLightbox" type="button" aria-label="Close" class="px-2 py-1 rounded-md font-mono text-xs text-muted dark:text-mutedDark hover:bg-surfaceSubtle dark:hover:bg-surfaceSubtleDark cursor-pointer">
             ESC
           </button>
@@ -910,7 +924,6 @@
         copy_bibtex: 'Copy BibTeX',
         toast_email: 'Email copied to clipboard',
         toast_bibtex: 'BibTeX copied to clipboard',
-        toast_png: 'High-res PNG figure exported',
         no_results: 'No matching publications found.'
       },
       zh: {
@@ -991,7 +1004,6 @@
         copy_bibtex: '复制 BibTeX',
         toast_email: '已复制邮箱地址',
         toast_bibtex: '已复制 BibTeX',
-        toast_png: '高清配图已导出',
         no_results: '未找到匹配的论文'
       }
     };
@@ -1119,10 +1131,10 @@
     ];
 
     const figureMeta = {
-      'fig-01': { titleKey: 'res_1_title', src: 'assets/research-systems-biology.jpg?v=2', filename: 'fig01-systems-biology.jpg' },
-      'fig-02': { titleKey: 'res_2_title', src: 'assets/research-protein-design.jpg', filename: 'fig02-generative-protein-design.jpg' },
-      'fig-03': { titleKey: 'res_3_title', src: 'assets/research-bio-lm.jpg', filename: 'fig03-biological-language-models.jpg' },
-      'fig-04': { titleKey: 'res_4_title', src: 'assets/research-ai-agents.jpg', filename: 'fig04-ai-agents-biology.jpg' }
+      'fig-01': { titleKey: 'res_1_title', src: 'assets/research-systems-biology.jpg?v=2' },
+      'fig-02': { titleKey: 'res_2_title', src: 'assets/research-protein-design.jpg' },
+      'fig-03': { titleKey: 'res_3_title', src: 'assets/research-bio-lm.jpg' },
+      'fig-04': { titleKey: 'res_4_title', src: 'assets/research-ai-agents.jpg' }
     };
 
     /* =========================================================================
@@ -1133,136 +1145,31 @@
         pubId: 'unzipro-2026',
         accentLabel: 'Molecular Cell · 2026',
         imgSrc: 'assets/unZipro.png',
-        imgAlt: 'unZipro Graphical Abstract (Molecular Cell 2026)',
-        svg: `
-          <svg class="nature-svg w-full h-full" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
-            <rect width="480" height="280" fill="#FFFFFF"/>
-            <text x="20" y="26" font-size="11" font-weight="700" fill="#1E3A5F">unZipro · In Silico Directed Evolution</text>
-            <line x1="32" y1="228" x2="255" y2="228" stroke="#475569" stroke-width="1.2"/>
-            <line x1="32" y1="54" x2="32" y2="228" stroke="#475569" stroke-width="1.2"/>
-            <path d="M 38 214 C 78 210 105 186 132 142 C 158 98 186 72 242 66" fill="none" stroke="#B4533C" stroke-width="2.6"/>
-            <path d="M 38 218 C 86 216 122 206 164 188 C 198 174 220 162 242 154" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4,3"/>
-            <circle cx="132" cy="142" r="4.5" fill="#B4533C"/>
-            <circle cx="188" cy="82" r="5" fill="#B4533C"/>
-            <circle cx="240" cy="66" r="5.5" fill="#D9534F"/>
-            <text x="142" y="248" font-size="9.5" fill="#64748B" text-anchor="middle">Minimal Screening Rounds</text>
-            <text x="218" y="56" font-size="9" font-weight="600" fill="#B4533C">Top Variant</text>
-            <text x="214" y="144" font-size="8.5" fill="#64748B">Baseline</text>
-            <rect x="282" y="48" width="174" height="196" rx="10" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
-            <text x="369" y="70" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">Zero-Shot Ranked Fold</text>
-            <rect x="322" y="92" width="16" height="68" rx="8" fill="#6B8FD4" stroke="#2D4A78" stroke-width="1"/>
-            <rect x="350" y="84" width="16" height="76" rx="8" fill="#8B6BB8" stroke="#4C3575" stroke-width="1"/>
-            <rect x="378" y="98" width="16" height="62" rx="8" fill="#5BA4D8" stroke="#2F6B94" stroke-width="1"/>
-            <circle cx="358" cy="116" r="6" fill="#E06B66" stroke="#FFFFFF" stroke-width="1.5"/>
-            <circle cx="386" cy="132" r="5.5" fill="#E9C46A" stroke="#FFFFFF" stroke-width="1.5"/>
-            <path d="M 330 92 C 336 74 352 74 358 84 M 358 160 C 366 174 380 174 386 160" fill="none" stroke="#475569" stroke-width="1.8"/>
-            <rect x="304" y="196" width="130" height="28" rx="6" fill="#FFFFFF" stroke="#E6DFD6" stroke-width="1"/>
-            <text x="369" y="214" font-size="9" font-weight="600" fill="#B4533C" text-anchor="middle">ai4bio.online/unZipro</text>
-          </svg>`
+        imgAlt: 'unZipro Graphical Abstract (Molecular Cell 2026)'
       },
       {
         pubId: 'plantptm-2026',
         accentLabel: 'Molecular Plant · 2026',
         imgSrc: 'assets/mp-cover.png',
-        imgAlt: 'PlantPTM Cover (Molecular Plant 2026)',
-        svg: `
-          <svg class="nature-svg w-full h-full" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
-            <rect width="480" height="280" fill="#FFFFFF"/>
-            <text x="20" y="26" font-size="11" font-weight="700" fill="#0F766E">PlantPTM · Multi-View Plant PTM Predictor</text>
-            <rect x="26" y="54" width="116" height="44" rx="7" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.1"/>
-            <text x="84" y="74" font-size="9.5" font-weight="600" fill="#115E59" text-anchor="middle">PLM Embeddings</text>
-            <text x="84" y="88" font-size="8.5" fill="#0F766E" text-anchor="middle">ESM / ProtTrans</text>
-            <rect x="26" y="116" width="116" height="44" rx="7" fill="#FAF8F5" stroke="#D6CFC7" stroke-width="1.1"/>
-            <text x="84" y="136" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">Sequence View</text>
-            <text x="84" y="150" font-size="8.5" fill="#6B625B" text-anchor="middle">Local Motifs</text>
-            <rect x="26" y="178" width="116" height="44" rx="7" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.1"/>
-            <text x="84" y="198" font-size="9.5" font-weight="600" fill="#92400E" text-anchor="middle">Structural View</text>
-            <text x="84" y="212" font-size="8.5" fill="#B45309" text-anchor="middle">3D Microenvironment</text>
-            <path d="M 142 76 L 194 138 M 142 138 L 194 138 M 142 200 L 194 138" stroke="#64748B" stroke-width="1.4"/>
-            <rect x="196" y="92" width="106" height="92" rx="10" fill="#221E1C"/>
-            <text x="249" y="132" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Multi-View</text>
-            <text x="249" y="148" font-size="10" font-weight="700" fill="#E07A5F" text-anchor="middle">Attention</text>
-            <text x="249" y="166" font-size="8.5" fill="#D6CFC7" text-anchor="middle">Fusion Encoder</text>
-            <path d="M 302 138 L 336 138" stroke="#334155" stroke-width="1.6"/>
-            <polygon points="334,134 342,138 334,142" fill="#334155"/>
-            <rect x="346" y="54" width="110" height="170" rx="10" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
-            <text x="401" y="76" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">Plant PTM Sites</text>
-            <rect x="360" y="90" width="82" height="18" rx="4" fill="#2A9D8F"/><text x="401" y="102" font-size="8.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Phosphorylation</text>
-            <rect x="360" y="116" width="82" height="18" rx="4" fill="#4A6FA5"/><text x="401" y="128" font-size="8.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Acetylation</text>
-            <rect x="360" y="142" width="82" height="18" rx="4" fill="#8B6BB8"/><text x="401" y="154" font-size="8.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Ubiquitination</text>
-            <rect x="360" y="168" width="82" height="18" rx="4" fill="#D97757"/><text x="401" y="180" font-size="8.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Crotonylation</text>
-            <text x="401" y="209" font-size="8.5" font-weight="600" fill="#0F766E" text-anchor="middle">ai4bio.online/PlantPTM</text>
-          </svg>`
+        imgAlt: 'PlantPTM Cover (Molecular Plant 2026)'
       },
       {
         pubId: 'tibtech-2026',
         accentLabel: 'Trends in Biotechnology · 2026',
         imgSrc: 'assets/TIB.png',
-        imgAlt: 'AI Sheds New Light on Genome Editing (Trends in Biotechnology 2026)',
-        svg: `
-          <svg class="nature-svg w-full h-full" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
-            <rect width="480" height="280" fill="#FFFFFF"/>
-            <text x="20" y="26" font-size="11" font-weight="700" fill="#4C3575">AI-Guided Genome Editing Paradigm</text>
-            <path d="M 32 146 Q 76 116 120 146 T 208 146 T 296 146 T 384 146 T 448 146" fill="none" stroke="#3B82A6" stroke-width="3"/>
-            <path d="M 32 158 Q 76 188 120 158 T 208 158 T 296 158 T 384 158 T 448 158" fill="none" stroke="#E06B66" stroke-width="3"/>
-            <ellipse cx="240" cy="152" rx="68" ry="44" fill="#8B6BB8" opacity="0.16" stroke="#7051A3" stroke-width="1.6" stroke-dasharray="4,3"/>
-            <text x="240" y="155" font-size="10.5" font-weight="700" fill="#4C3575" text-anchor="middle">AI-Engineered Cas</text>
-            <rect x="30" y="48" width="124" height="44" rx="8" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
-            <text x="92" y="67" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">Cas Mining</text>
-            <text x="92" y="81" font-size="8.5" fill="#6B625B" text-anchor="middle">PLM Homology Search</text>
-            <rect x="178" y="48" width="124" height="44" rx="8" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
-            <text x="240" y="67" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">De Novo Editors</text>
-            <text x="240" y="81" font-size="8.5" fill="#6B625B" text-anchor="middle">Generative Design</text>
-            <rect x="326" y="48" width="124" height="44" rx="8" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
-            <text x="388" y="67" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">gRNA &amp; Off-Target</text>
-            <text x="388" y="81" font-size="8.5" fill="#6B625B" text-anchor="middle">Deep Activity Scoring</text>
-            <rect x="86" y="214" width="136" height="36" rx="8" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1"/>
-            <text x="154" y="236" font-size="9.5" font-weight="600" fill="#B4533C" text-anchor="middle">Base &amp; Prime Editing</text>
-            <rect x="258" y="214" width="136" height="36" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
-            <text x="326" y="236" font-size="9.5" font-weight="600" fill="#047857" text-anchor="middle">Closed-Loop Agents</text>
-          </svg>`
+        imgAlt: 'AI Sheds New Light on Genome Editing (Trends in Biotechnology 2026)'
       },
       {
         pubId: 'slam-2024',
         accentLabel: 'IJBM · 2024',
         imgSrc: 'assets/SLAM.png',
-        imgAlt: 'SLAM Architecture (IJBM 2024)',
-        svg: `
-          <svg class="nature-svg w-full h-full" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
-            <rect width="480" height="280" fill="#FFFFFF"/>
-            <text x="20" y="26" font-size="11" font-weight="700" fill="#1E3A5F">SLAM · Structure-Aware Kbhb Prediction</text>
-            <rect x="28" y="52" width="176" height="184" rx="10" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
-            <text x="116" y="72" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">3D Spatial Contact Graph</text>
-            <g stroke="#94A3B8" stroke-width="1.4">
-              <line x1="116" y1="142" x2="72" y2="108"/><line x1="116" y1="142" x2="158" y2="106"/>
-              <line x1="116" y1="142" x2="68" y2="180"/><line x1="116" y1="142" x2="162" y2="182"/>
-              <line x1="72" y1="108" x2="158" y2="106"/><line x1="68" y1="180" x2="162" y2="182"/>
-            </g>
-            <circle cx="72" cy="108" r="9" fill="#7CC4EA" stroke="#3B82A6" stroke-width="1.2"/>
-            <circle cx="158" cy="106" r="9" fill="#6B8FD4" stroke="#2D4A78" stroke-width="1.2"/>
-            <circle cx="68" cy="180" r="9" fill="#8B6BB8" stroke="#4C3575" stroke-width="1.2"/>
-            <circle cx="162" cy="182" r="9" fill="#2A9D8F" stroke="#115E59" stroke-width="1.2"/>
-            <circle cx="116" cy="142" r="14" fill="#B4533C" stroke="#7F2D1D" stroke-width="1.5"/>
-            <text x="116" y="146" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">K</text>
-            <text x="116" y="220" font-size="8.5" fill="#6B625B" text-anchor="middle">AlphaFold2 Geometry + ESM-2</text>
-            <path d="M 212 144 L 252 144" stroke="#334155" stroke-width="1.6"/>
-            <polygon points="250,140 258,144 250,148" fill="#334155"/>
-            <rect x="266" y="52" width="186" height="184" rx="10" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
-            <text x="359" y="72" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">Kbhb Site Probability</text>
-            <line x1="292" y1="194" x2="432" y2="194" stroke="#475569" stroke-width="1.2"/>
-            <line x1="292" y1="90" x2="292" y2="194" stroke="#475569" stroke-width="1.2"/>
-            <line x1="292" y1="194" x2="432" y2="90" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,3"/>
-            <path d="M 292 194 Q 302 104 432 92" fill="none" stroke="#B4533C" stroke-width="2.5"/>
-            <text x="366" y="138" font-size="9.5" font-weight="700" fill="#B4533C">SLAM (GNN+PLM)</text>
-            <text x="359" y="220" font-size="8.5" font-weight="600" fill="#B4533C" text-anchor="middle">ai4bio.online/SLAM</text>
-          </svg>`
+        imgAlt: 'SLAM Architecture (IJBM 2024)'
       },
       {
         pubId: 'bib-review-2024',
         accentLabel: 'Briefings in Bioinformatics · 2024',
         imgSrc: 'assets/BIB.png',
-        imgAlt: 'Protein Lysine Acylation Prediction Tools Timeline (Briefings in Bioinformatics 2024)',
-        svg: ''
+        imgAlt: 'Protein Lysine Acylation Prediction Tools Timeline (Briefings in Bioinformatics 2024)'
       }
     ];
 
@@ -1272,7 +1179,6 @@
     let currentLang = 'en';
     let currentFilter = 'all';
     let currentSearch = '';
-    let activeLightboxFigId = null;
     let activePreviewPub = null;
     let toastTimer = null;
     let currentSlideIdx = 0;
@@ -1289,19 +1195,27 @@
     }
 
     function copyTextToClipboard(text, successMsg) {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast(successMsg);
-      } catch (err) {
-        console.error('Copy failed:', err);
+      const fallbackCopy = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) showToast(successMsg);
+        } catch (err) {
+          console.error('Copy failed:', err);
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
     }
 
@@ -1314,6 +1228,9 @@
 
     function applyLanguage(lang) {
       currentLang = lang;
+      try {
+        localStorage.setItem('zq_luka_lang', lang);
+      } catch (e) {}
       const dict = i18n[lang];
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
       document.title = dict.page_title;
@@ -1357,7 +1274,7 @@
 
         const actionBtns = [`
           <button type="button" data-preview="${pub.id}"
-            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-accent dark:bg-accentDark text-white hover:opacity-90 transition-opacity cursor-pointer">
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-accent dark:bg-accentDark text-white dark:text-paperDark hover:opacity-90 transition-opacity cursor-pointer">
             ✦ ${dict.btn_preview}
           </button>
         `];
@@ -1377,9 +1294,7 @@
               <div class="absolute inset-1.5 flex items-center justify-center">
                 <img src="${slide.imgSrc}" alt="${slide.imgAlt}"
                   data-zoom-slide-img="${slide.pubId}"
-                  class="w-full h-full object-contain cursor-zoom-in transition-transform duration-300 group-hover/slide:scale-[1.02]"
-                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
-                <div class="hidden w-full h-full">${slide.svg}</div>
+                  class="w-full h-full object-contain cursor-zoom-in transition-transform duration-300 group-hover/slide:scale-[1.02]" />
               </div>
             </div>
             <div class="md:col-span-6 p-5 sm:p-6 flex flex-col justify-between gap-4">
@@ -1520,7 +1435,7 @@
       document.getElementById('previewBibtex').textContent = pub.bibtex;
 
       const footerLinks = [];
-      if (pub.doi) footerLinks.push(`<a href="${pub.doi}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-accent dark:bg-accentDark text-white hover:opacity-90 transition-opacity">View Paper (DOI) ↗</a>`);
+      if (pub.doi) footerLinks.push(`<a href="${pub.doi}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-accent dark:bg-accentDark text-white dark:text-paperDark hover:opacity-90 transition-opacity">View Paper (DOI) ↗</a>`);
       if (pub.server) footerLinks.push(`<a href="${pub.server}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-line dark:border-lineDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">Web Server ↗</a>`);
       if (pub.code) footerLinks.push(`<a href="${pub.code}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-line dark:border-lineDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">GitHub Code ↗</a>`);
       document.getElementById('previewFooterLinks').innerHTML = footerLinks.join('');
@@ -1546,9 +1461,7 @@
     }
 
     function openImageLightbox(src, title) {
-      activeLightboxFigId = null;
       document.getElementById('lightboxTitle').textContent = title || 'Figure';
-      document.getElementById('lightboxDownloadBtn').classList.add('hidden');
       const stage = document.getElementById('lightboxStage');
       stage.innerHTML = '';
       const img = document.createElement('img');
@@ -1571,44 +1484,6 @@
       document.body.style.overflow = '';
     }
 
-    function downloadSvgAsPng(figId) {
-      const svgEl = document.getElementById(`svg-${figId}`);
-      const meta = figureMeta[figId];
-      if (!svgEl || !meta) return;
-
-      try {
-        const serializer = new XMLSerializer();
-        let source = serializer.serializeToString(svgEl);
-        if (!source.includes('xmlns="http://www.w3.org/2000/svg"')) {
-          source = source.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
-        }
-        const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = 1600;
-          canvas.height = 900;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          URL.revokeObjectURL(url);
-
-          const a = document.createElement('a');
-          a.download = meta.filename;
-          a.href = canvas.toDataURL('image/png');
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          showToast(i18n[currentLang].toast_png);
-        };
-        img.src = url;
-      } catch (err) {
-        console.error('PNG export failed:', err);
-      }
-    }
-
     /* =========================================================================
        7. Scroll-Spy for Luka Sidebar Navigation
        ========================================================================= */
@@ -1621,7 +1496,7 @@
         let current = sections[0];
         for (const id of sections) {
           const el = document.getElementById(id);
-          if (el && el.offsetTop <= scrollY) {
+          if (el && (el.getBoundingClientRect().top + window.scrollY) <= scrollY) {
             current = id;
           }
         }
@@ -1646,8 +1521,13 @@
         const stored = localStorage.getItem('zq_luka_theme');
         savedDark = stored ? stored === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
       } catch (e) {}
+      let savedLang = 'en';
+      try {
+        const storedLang = localStorage.getItem('zq_luka_lang');
+        if (storedLang === 'zh' || storedLang === 'en') savedLang = storedLang;
+      } catch (e) {}
       applyTheme(savedDark);
-      applyLanguage('en');
+      applyLanguage(savedLang);
       initScrollSpy();
 
       document.getElementById('themeToggle').addEventListener('click', () => {
@@ -1765,13 +1645,8 @@
         if (activePreviewPub) copyTextToClipboard(activePreviewPub.bibtex, i18n[currentLang].toast_bibtex);
       });
 
-      // Research figures zoom & PNG export
+      // Research figures zoom
       document.getElementById('research').addEventListener('click', (e) => {
-        const dlBtn = e.target.closest('[data-download-fig]');
-        if (dlBtn) {
-          downloadSvgAsPng(dlBtn.getAttribute('data-download-fig'));
-          return;
-        }
         const zoomEl = e.target.closest('[data-zoom-fig]');
         if (zoomEl) openFigureLightbox(zoomEl.getAttribute('data-zoom-fig'));
       });
@@ -1780,9 +1655,6 @@
       document.getElementById('closeFigureLightbox').addEventListener('click', closeFigureLightbox);
       document.getElementById('figureLightbox').addEventListener('click', (e) => {
         if (e.target === e.currentTarget) closeFigureLightbox();
-      });
-      document.getElementById('lightboxDownloadBtn').addEventListener('click', () => {
-        if (activeLightboxFigId) downloadSvgAsPng(activeLightboxFigId);
       });
 
       // Floating back-to-top button
