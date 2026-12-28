@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Write · Blog · Zhaohui (Gabriel) Qin</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF8F5' stroke='%23E6DFD6' stroke-width='3'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' font-weight='600' fill='%23B4533C' text-anchor='middle'%3EZQ%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('zq_luka_theme');
+        var isDark = stored ? stored === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Newsreader"', '"Noto Serif SC"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            paper: '#FAF8F5',
+            paperDark: '#141210',
+            surface: '#FFFFFF',
+            surfaceDark: '#1C1917',
+            surfaceSubtle: '#F3EFEA',
+            surfaceSubtleDark: '#24201D',
+            ink: '#221E1C',
+            inkDark: '#EDE8E1',
+            muted: '#6B625B',
+            mutedDark: '#A3998E',
+            accent: '#B4533C',
+            accentDark: '#E07A5F',
+            line: '#E6DFD6',
+            lineDark: '#2E2925',
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
+  <style>
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+    .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .thin-scroll::-webkit-scrollbar-track { background: transparent; }
+    .thin-scroll::-webkit-scrollbar-thumb { background: rgba(107, 98, 91, 0.28); border-radius: 9999px; }
+
+    /* Shared warm editorial Markdown prose */
+    .md-prose { font-size: 15px; line-height: 1.75; }
+    .md-prose > * + * { margin-top: 1em; }
+    .md-prose h1, .md-prose h2, .md-prose h3, .md-prose h4 {
+      font-family: "Newsreader", "Noto Serif SC", Georgia, serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-top: 1.5em;
+      margin-bottom: 0.5em;
+    }
+    .md-prose h1 { font-size: 1.7rem; }
+    .md-prose h2 { font-size: 1.35rem; padding-bottom: 0.2rem; border-bottom: 1px solid #E6DFD6; }
+    html.dark .md-prose h2 { border-bottom-color: #2E2925; }
+    .md-prose h3 { font-size: 1.15rem; }
+    .md-prose a { color: #B4533C; text-decoration: underline; text-underline-offset: 2px; }
+    html.dark .md-prose a { color: #E07A5F; }
+    .md-prose ul { list-style: disc; padding-left: 1.4rem; }
+    .md-prose ol { list-style: decimal; padding-left: 1.4rem; }
+    .md-prose li + li { margin-top: 0.3em; }
+    .md-prose blockquote {
+      border-left: 3px solid #B4533C;
+      background: rgba(180, 83, 60, 0.05);
+      padding: 0.55rem 0.9rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      color: #6B625B;
+    }
+    html.dark .md-prose blockquote {
+      border-left-color: #E07A5F;
+      background: rgba(224, 122, 95, 0.09);
+      color: #A3998E;
+    }
+    .md-prose code {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.85em;
+      padding: 0.1em 0.35em;
+      border-radius: 0.3rem;
+      background: #F3EFEA;
+      color: #B4533C;
+    }
+    html.dark .md-prose code { background: #24201D; color: #E07A5F; }
+    .md-prose pre {
+      background: #1C1917;
+      color: #EDE8E1;
+      padding: 0.9rem 1rem;
+      border-radius: 0.65rem;
+      overflow-x: auto;
+      border: 1px solid #2E2925;
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .md-prose pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+    .md-prose table { width: 100%; border-collapse: collapse; font-size: 0.88rem; display: block; overflow-x: auto; }
+    .md-prose th, .md-prose td { border: 1px solid #E6DFD6; padding: 0.4rem 0.7rem; text-align: left; }
+    html.dark .md-prose th, html.dark .md-prose td { border-color: #2E2925; }
+    .md-prose th { background: #F3EFEA; font-weight: 600; }
+    html.dark .md-prose th { background: #24201D; }
+    .md-prose img { max-width: 100%; border-radius: 0.65rem; border: 1px solid #E6DFD6; margin: 0.8rem auto; }
+    html.dark .md-prose img { border-color: #2E2925; }
+    .md-prose hr { border: none; border-top: 1px solid #E6DFD6; margin: 1.5rem 0; }
+    html.dark .md-prose hr { border-top-color: #2E2925; }
+  </style>
+</head>
+<body class="bg-paper dark:bg-paperDark text-ink dark:text-inkDark font-sans min-h-screen flex flex-col transition-colors duration-200 selection:bg-accent/15 dark:selection:bg-accentDark/25">
+
+  <header class="sticky top-0 z-40 bg-paper/85 dark:bg-paperDark/85 backdrop-blur-md border-b border-line/80 dark:border-lineDark/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./" class="shrink-0 whitespace-nowrap font-serif text-lg font-medium tracking-tight text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_name">
+          Zhaohui (Gabriel) Qin
+        </a>
+        <span class="hidden sm:inline text-line dark:text-lineDark">/</span>
+        <span class="hidden sm:inline text-xs font-mono text-muted dark:text-mutedDark truncate" data-i18n="nav_editor">Markdown Editor</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="./" class="h-8 px-2.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark inline-flex items-center text-xs font-medium text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors" data-i18n="nav_blog">
+          Blog
+        </a>
+        <button id="langToggle" type="button" aria-label="Switch language"
+          class="h-8 px-2.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark text-xs font-mono text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors cursor-pointer">
+          中文
+        </button>
+        <button id="themeToggle" type="button" aria-label="Toggle color theme"
+          class="w-8 h-8 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark flex items-center justify-center text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors cursor-pointer">
+          <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+          </svg>
+          <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-6xl mx-auto px-5 sm:px-8 py-8 space-y-6">
+    <!-- Intro -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div class="space-y-1">
+        <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-ink dark:text-inkDark" data-i18n="page_heading">
+          Write a Post
+        </h1>
+        <p class="text-xs sm:text-sm text-muted dark:text-mutedDark" data-i18n="page_sub">
+          Live Markdown preview with draft autosave. Add a GitHub token to publish directly to this site.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="downloadMdBtn" type="button"
+          class="h-9 px-3.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark text-xs font-medium text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 transition-colors cursor-pointer" data-i18n="btn_download">
+          Download .md
+        </button>
+        <button id="publishBtn" type="button"
+          class="h-9 px-4 rounded-lg bg-accent dark:bg-accentDark text-white dark:text-paperDark text-xs font-medium hover:opacity-90 transition-opacity cursor-pointer" data-i18n="btn_publish">
+          Publish to GitHub
+        </button>
+      </div>
+    </div>
+
+    <!-- Status banner -->
+    <div id="statusBox" class="hidden rounded-xl border px-4 py-3 text-sm leading-relaxed"></div>
+
+    <!-- Post metadata -->
+    <section class="rounded-2xl bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-3">
+      <label class="sm:col-span-6 space-y-1">
+        <span class="block text-xs font-medium text-muted dark:text-mutedDark" data-i18n="label_title">Title</span>
+        <input id="metaTitle" type="text" placeholder="My new post title"
+          class="w-full h-9 px-3 rounded-lg bg-paper dark:bg-paperDark border border-line dark:border-lineDark text-sm text-ink dark:text-inkDark focus:outline-none focus:border-accent dark:focus:border-accentDark" />
+      </label>
+      <label class="sm:col-span-3 space-y-1">
+        <span class="block text-xs font-medium text-muted dark:text-mutedDark" data-i18n="label_slug">Slug (filename)</span>
+        <input id="metaSlug" type="text" placeholder="my-first-note"
+          class="w-full h-9 px-3 rounded-lg bg-paper dark:bg-paperDark border border-line dark:border-lineDark text-sm font-mono text-ink dark:text-inkDark focus:outline-none focus:border-accent dark:focus:border-accentDark" />
+      </label>
+      <label class="sm:col-span-3 space-y-1">
+        <span class="block text-xs font-medium text-muted dark:text-mutedDark" data-i18n="label_date">Date</span>
+        <input id="metaDate" type="date"
+          class="w-full h-9 px-3 rounded-lg bg-paper dark:bg-paperDark border border-line dark:border-lineDark text-sm font-mono text-ink dark:text-inkDark focus:outline-none focus:border-accent dark:focus:border-accentDark" />
+      </label>
+      <label class="sm:col-span-8 space-y-1">
+        <span class="block text-xs font-medium text-muted dark:text-mutedDark" data-i18n="label_desc">Summary</span>
+        <input id="metaDesc" type="text" placeholder="One-line summary shown on the blog index"
+          class="w-full h-9 px-3 rounded-lg bg-paper dark:bg-paperDark border border-line dark:border-lineDark text-sm text-ink dark:text-inkDark focus:outline-none focus:border-accent dark:focus:border-accentDark" />
+      </label>
+      <label class="sm:col-span-4 space-y-1">
+        <span class="block text-xs font-medium text-muted dark:text-mutedDark" data-i18n="label_tags">Tags (comma-separated)</span>
+        <input id="metaTags" type="text" placeholder="AI4Bio, Notes"
+          class="w-full h-9 px-3 rounded-lg bg-paper dark:bg-paperDark border border-line dark:border-lineDark text-sm text-ink dark:text-inkDark focus:outline-none focus:border-accent dark:focus:border-accentDark" />
+      </label>
+    </section>
+
+    <!-- Mobile edit/preview tabs -->
+    <div class="flex lg:hidden items-center gap-1 p-1 rounded-lg bg-surfaceSubtle dark:bg-surfaceSubtleDark w-fit text-xs font-medium">
+      <button type="button" id="tabEdit" class="px-3 py-1 rounded-md bg-surface dark:bg-surfaceDark text-ink dark:text-inkDark shadow-sm cursor-pointer" data-i18n="tab_edit">Edit</button>
+      <button type="button" id="tabPreview" class="px-3 py-1 rounded-md text-muted dark:text-mutedDark cursor-pointer" data-i18n="tab_preview">Preview</button>
+    </div>
+
+    <!-- Split Markdown editor + live preview -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+      <!-- Editor pane -->
+      <div id="editorPane" class="flex flex-col rounded-2xl bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark overflow-hidden min-h-[460px]">
+        <div id="toolbar" class="flex flex-wrap items-center gap-1 px-3 py-2 border-b border-line dark:border-lineDark bg-surfaceSubtle/60 dark:bg-surfaceSubtleDark/60 text-xs font-mono">
+          <button type="button" data-md="h2" class="px-2 py-1 rounded hover:bg-surface dark:hover:bg-surfaceDark text-ink dark:text-inkDark cursor-pointer">H2</button>
+          <button type="button" data-md="h3" class="px-2 py-1 rounded hover:bg-surface dark:hover:bg-surfaceDark text-ink dark:text-inkDark cursor-pointer">H3</button>
+          <button type="button" data-md="bold" class="px-2 py-1 rounded hover:bg-surface dark:hover:bg-surfaceDark font-bold text-ink dark:text-inkDark cursor-pointer">B</button>
+          <button type="button" data-md="italic" class="px-2 py-1 rounded hover:bg-surface dark:hover:bg-surfaceDark italic text-ink dark:text-inkDark cursor-pointer">I</button>
+          <button type="button" data-md="code" class="px-2 py-1 rounded hover:bg-surface dark:hover:bg-surfaceDark text-ink dark:text-inkDark cursor-pointer">`code`</button>
+          <button type="button" data-md="codeblock" class="px-2 py-1 rounded hover:bg-surface dark:hover:bg-surfaceDark text-ink dark:text-inkDark cursor-pointer">```</button>
+          <button type="button" data-md="quote" class="px-2 py-1 rounded hover:bg-surface dark:hover:bg-surfaceDark text-ink dark:text-inkDark cursor-pointer">&gt;</button>
+          <button type="button" data-md="list" class="px-2 py-1 rounded hover:bg-surface dark:hover:bg-surfaceDark text-ink dark:text-inkDark cursor-pointer">- list</button>
+          <button type="button" data-md="link" class="px-2 py-1 rounded hover:bg-surface dark:hover:bg-surfaceDark text-ink dark:text-inkDark cursor-pointer">link</button>
+          <button type="button" data-md="image" class="px-2 py-1 rounded hover:bg-surface dark:hover:bg-surfaceDark text-ink dark:text-inkDark cursor-pointer">img</button>
+        </div>
+        <textarea id="mdInput" spellcheck="false"
+          placeholder="Write your post in Markdown…"
+          class="flex-1 w-full p-4 bg-transparent resize-y min-h-[420px] font-mono text-[13.5px] leading-relaxed text-ink dark:text-inkDark focus:outline-none thin-scroll"></textarea>
+      </div>
+
+      <!-- Preview pane -->
+      <div id="previewPane" class="hidden lg:flex flex-col rounded-2xl bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark overflow-hidden min-h-[460px]">
+        <div class="px-4 py-2.5 border-b border-line dark:border-lineDark bg-surfaceSubtle/60 dark:bg-surfaceSubtleDark/60 flex items-center justify-between">
+          <span class="text-xs font-mono uppercase tracking-wider text-muted dark:text-mutedDark" data-i18n="tab_preview">Preview</span>
+          <span id="draftHint" class="text-[11px] font-mono text-muted dark:text-mutedDark"></span>
+        </div>
+        <div class="flex-1 p-5 sm:p-6 overflow-y-auto thin-scroll">
+          <h2 id="previewTitle" class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight leading-snug text-ink dark:text-inkDark pb-3 mb-5 border-b border-line dark:border-lineDark"></h2>
+          <div id="mdPreview" class="md-prose text-ink/90 dark:text-inkDark/90"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GitHub Token settings -->
+    <details class="rounded-2xl bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark px-5 py-4" open>
+      <summary class="cursor-pointer text-sm font-semibold text-ink dark:text-inkDark select-none" data-i18n="gh_heading">
+        GitHub Publish Settings (Author Only)
+      </summary>
+      <div class="pt-4 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="ghToken" type="password" autocomplete="off"
+            placeholder="github_pat_..."
+            class="flex-1 h-9 px-3 rounded-lg bg-paper dark:bg-paperDark border border-line dark:border-lineDark text-sm font-mono text-ink dark:text-inkDark focus:outline-none focus:border-accent dark:focus:border-accentDark" />
+          <button id="clearTokenBtn" type="button"
+            class="h-9 px-3 rounded-lg border border-line dark:border-lineDark bg-surfaceSubtle dark:bg-surfaceSubtleDark text-xs font-medium text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark transition-colors cursor-pointer shrink-0" data-i18n="btn_clear_token">
+            Clear Token
+          </button>
+        </div>
+        <p class="text-xs leading-relaxed text-muted dark:text-mutedDark" data-i18n="gh_help">
+          Stored only in your browser's localStorage and never uploaded to the repo. Create a Fine-grained token at GitHub → Settings → Developer settings → Fine-grained tokens, select only <strong>Gabriel-QIN.github.io</strong>, and grant <strong>Contents: Read and write</strong>.
+        </p>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    const GH_OWNER = 'Gabriel-QIN';
+    const GH_REPO = 'Gabriel-QIN.github.io';
+    const GH_BRANCH = 'master';
+    const DRAFT_KEY = 'zq_blog_draft';
+    const TOKEN_KEY = 'zq_blog_gh_pat';
+
+    const i18n = {
+      en: {
+        page_title: 'Write · Blog · Zhaohui (Gabriel) Qin',
+        nav_name: 'Zhaohui (Gabriel) Qin',
+        nav_editor: 'Markdown Editor',
+        nav_blog: 'Blog',
+        page_heading: 'Write a Post',
+        page_sub: 'Live Markdown preview with draft autosave. Add a GitHub token to publish directly to this site.',
+        btn_download: 'Download .md',
+        btn_publish: 'Publish to GitHub',
+        label_title: 'Title',
+        label_slug: 'Slug (filename)',
+        label_date: 'Date',
+        label_desc: 'Summary',
+        label_tags: 'Tags (comma-separated)',
+        tab_edit: 'Edit',
+        tab_preview: 'Preview',
+        gh_heading: 'GitHub Publish Settings (Author Only)',
+        btn_clear_token: 'Clear Token',
+        gh_help: 'Stored only in your browser\'s localStorage and never uploaded to the repo. Create a Fine-grained token at GitHub → Settings → Developer settings → Fine-grained tokens, select only <strong>Gabriel-QIN.github.io</strong>, and grant <strong>Contents: Read and write</strong>.',
+        md_placeholder: 'Write your post in Markdown…',
+        title_placeholder: 'My new post title',
+        desc_placeholder: 'One-line summary shown on the blog index',
+        draft_saved: 'Draft saved locally',
+        err_title: 'Please enter a post title.',
+        err_slug: 'Slug must use only lowercase letters, numbers, and hyphens (e.g. my-first-note).',
+        err_content: 'Please write some Markdown content first.',
+        err_token: 'Please enter your GitHub Personal Access Token to publish directly, or click Download .md.',
+        status_md: 'Uploading Markdown file to GitHub…',
+        status_idx: 'Updating blog/posts.json index…',
+        status_ok: 'Published! GitHub Pages usually updates within ~30 seconds: ',
+        view_post: 'View post ↗',
+        token_cleared: 'Saved token cleared from this browser.'
+      },
+      zh: {
+        page_title: '写文章 · 博客 · 秦兆辉',
+        nav_name: '秦兆辉',
+        nav_editor: 'Markdown编辑器',
+        nav_blog: '博客',
+        page_heading: '撰写博客',
+        page_sub: '支持实时预览、草稿自动保存，配置GitHub Token后可一键发布上线。',
+        btn_download: '导出.md',
+        btn_publish: '发布到GitHub',
+        label_title: '标题',
+        label_slug: '路径标识（文件名）',
+        label_date: '日期',
+        label_desc: '摘要',
+        label_tags: '标签（英文逗号分隔）',
+        tab_edit: '编辑',
+        tab_preview: '预览',
+        gh_heading: 'GitHub发布配置（仅作者本人使用）',
+        btn_clear_token: '清除Token',
+        gh_help: '仅保存在当前浏览器localStorage，绝不会上传到仓库。创建方法：GitHub → Settings → Developer settings → Fine-grained tokens，仅勾选<strong>Gabriel-QIN.github.io</strong>并授予<strong>Contents: Read and write</strong>权限。',
+        md_placeholder: '使用Markdown语法撰写正文…',
+        title_placeholder: '输入文章标题',
+        desc_placeholder: '一句简短摘要，将显示在博客列表中',
+        draft_saved: '草稿已自动保存',
+        err_title: '请先填写文章标题。',
+        err_slug: '路径标识只能包含小写字母、数字和短横线（例如my-first-note）。',
+        err_content: '请先输入Markdown正文内容。',
+        err_token: '请先填入GitHub Token以直接发布，或点击「导出.md」保存到本地。',
+        status_md: '正在发布Markdown文件到GitHub…',
+        status_idx: '正在更新blog/posts.json文章索引…',
+        status_ok: '发布成功！GitHub Pages约30秒后生效：',
+        view_post: '查看文章 ↗',
+        token_cleared: '已清除本机保存的Token。'
+      }
+    };
+
+    let currentLang = 'en';
+    let slugManuallyEdited = false;
+    let isEditingExisting = false;
+
+    const titleEl = document.getElementById('metaTitle');
+    const slugEl = document.getElementById('metaSlug');
+    const dateEl = document.getElementById('metaDate');
+    const descEl = document.getElementById('metaDesc');
+    const tagsEl = document.getElementById('metaTags');
+    const mdEl = document.getElementById('mdInput');
+    const tokenEl = document.getElementById('ghToken');
+    const statusBox = document.getElementById('statusBox');
+
+    function todayISO() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function autoSlug(text) {
+      const ascii = text.toLowerCase().trim()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/\s+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '');
+      if (ascii) return ascii;
+      const dt = (dateEl.value || todayISO()).replace(/-/g, '');
+      return `post-${dt}`;
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function showStatus(type, htmlContent) {
+      statusBox.classList.remove('hidden', 'border-line', 'dark:border-lineDark', 'bg-surface', 'dark:bg-surfaceDark', 'border-emerald-300', 'dark:border-emerald-800', 'bg-emerald-50', 'dark:bg-emerald-950/50', 'text-emerald-800', 'dark:text-emerald-200', 'border-accent/50', 'bg-accent/[0.08]', 'text-accent', 'dark:text-accentDark');
+      if (type === 'ok') {
+        statusBox.classList.add('border-emerald-300', 'dark:border-emerald-800', 'bg-emerald-50', 'dark:bg-emerald-950/50', 'text-emerald-800', 'dark:text-emerald-200');
+      } else if (type === 'err') {
+        statusBox.classList.add('border-accent/50', 'bg-accent/[0.08]', 'text-accent', 'dark:text-accentDark');
+      } else {
+        statusBox.classList.add('border-line', 'dark:border-lineDark', 'bg-surface', 'dark:bg-surfaceDark');
+      }
+      statusBox.innerHTML = htmlContent;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function updatePreview() {
+      document.getElementById('previewTitle').textContent = titleEl.value.trim() || 'Untitled';
+      marked.setOptions({ gfm: true, breaks: true });
+      document.getElementById('mdPreview').innerHTML = DOMPurify.sanitize(marked.parse(mdEl.value || ''));
+    }
+
+    function saveDraft() {
+      if (isEditingExisting) return;
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({
+          title: titleEl.value,
+          slug: slugEl.value,
+          date: dateEl.value,
+          desc: descEl.value,
+          tags: tagsEl.value,
+          body: mdEl.value
+        }));
+        document.getElementById('draftHint').textContent = i18n[currentLang].draft_saved;
+      } catch (e) {}
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      try { localStorage.setItem('zq_luka_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      try { localStorage.setItem('zq_luka_lang', lang); } catch (e) {}
+      const dict = i18n[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.title = dict.page_title;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      mdEl.placeholder = dict.md_placeholder;
+      titleEl.placeholder = dict.title_placeholder;
+      descEl.placeholder = dict.desc_placeholder;
+      document.getElementById('langToggle').textContent = lang === 'en' ? '中文' : 'EN';
+    }
+
+    function insertMarkdown(kind) {
+      const start = mdEl.selectionStart;
+      const end = mdEl.selectionEnd;
+      const val = mdEl.value;
+      const sel = val.slice(start, end);
+      let insert = '';
+      let cursorOffset = 0;
+
+      switch (kind) {
+        case 'h2': insert = `\n## ${sel || 'Heading'}\n`; break;
+        case 'h3': insert = `\n### ${sel || 'Subheading'}\n`; break;
+        case 'bold': insert = `**${sel || 'bold'}**`; break;
+        case 'italic': insert = `*${sel || 'italic'}*`; break;
+        case 'code': insert = `\`${sel || 'code'}\``; break;
+        case 'codeblock': insert = `\n\`\`\`python\n${sel || '# code'}\n\`\`\`\n`; break;
+        case 'quote': insert = `\n> ${sel || 'Quote'}\n`; break;
+        case 'list': insert = `\n- ${sel || 'Item 1'}\n- Item 2\n`; break;
+        case 'link': insert = `[${sel || 'link text'}](https://)`; cursorOffset = -1; break;
+        case 'image': insert = `![${sel || 'alt'}](https://)`; cursorOffset = -1; break;
+      }
+
+      mdEl.value = val.slice(0, start) + insert + val.slice(end);
+      mdEl.focus();
+      const pos = start + insert.length + cursorOffset;
+      mdEl.setSelectionRange(pos, pos);
+      updatePreview();
+      saveDraft();
+    }
+
+    async function ghFetch(apiPath, options, token) {
+      const res = await fetch(`https://api.github.com${apiPath}`, {
+        ...options,
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.message || `GitHub API HTTP ${res.status}`);
+      }
+      return res.json();
+    }
+
+    async function getExistingFile(filePath, token) {
+      const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${filePath}?ref=${GH_BRANCH}`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28'
+        },
+        cache: 'no-cache'
+      });
+      if (res.status === 404) return null;
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.message || `GitHub API HTTP ${res.status}`);
+      }
+      return res.json();
+    }
+
+    async function publishPost() {
+      const dict = i18n[currentLang];
+      const title = titleEl.value.trim();
+      const slug = slugEl.value.trim();
+      const date = dateEl.value || todayISO();
+      const desc = descEl.value.trim();
+      const tags = tagsEl.value.split(',').map((s) => s.trim()).filter(Boolean);
+      const body = mdEl.value;
+      const token = tokenEl.value.trim();
+
+      if (!title) return showStatus('err', escapeHtml(dict.err_title));
+      if (!/^[a-z0-9-]+$/.test(slug)) return showStatus('err', escapeHtml(dict.err_slug));
+      if (!body.trim()) return showStatus('err', escapeHtml(dict.err_content));
+      if (!token) return showStatus('err', escapeHtml(dict.err_token));
+
+      try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+
+      const publishBtn = document.getElementById('publishBtn');
+      publishBtn.disabled = true;
+      publishBtn.classList.add('opacity-60');
+
+      try {
+        // 1. Upsert blog/posts/<slug>.md
+        showStatus('info', escapeHtml(dict.status_md));
+        const mdPath = `blog/posts/${slug}.md`;
+        const existingMd = await getExistingFile(mdPath, token);
+        await ghFetch(`/repos/${GH_OWNER}/${GH_REPO}/contents/${mdPath}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            message: existingMd ? `Update blog post: ${slug}` : `Add blog post: ${slug}`,
+            content: utf8ToBase64(body),
+            branch: GH_BRANCH,
+            ...(existingMd ? { sha: existingMd.sha } : {})
+          })
+        }, token);
+
+        // 2. Update blog/posts.json
+        showStatus('info', escapeHtml(dict.status_idx));
+        const idxPath = 'blog/posts.json';
+        const existingIdx = await getExistingFile(idxPath, token);
+        let posts = [];
+        if (existingIdx && existingIdx.content) {
+          posts = JSON.parse(base64ToUtf8(existingIdx.content));
+          if (!Array.isArray(posts)) posts = [];
+        }
+        const entry = { slug, date, title, desc, tags };
+        const pos = posts.findIndex((p) => p.slug === slug);
+        if (pos >= 0) posts[pos] = entry;
+        else posts.push(entry);
+        posts.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        await ghFetch(`/repos/${GH_OWNER}/${GH_REPO}/contents/${idxPath}`, {
+          method: 'PUT',
+          body: JSON.stringify({
+            message: `Update blog index for ${slug}`,
+            content: utf8ToBase64(JSON.stringify(posts, null, 2) + '\n'),
+            branch: GH_BRANCH,
+            ...(existingIdx ? { sha: existingIdx.sha } : {})
+          })
+        }, token);
+
+        if (!isEditingExisting) {
+          try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+        }
+        const url = `post.html?slug=${encodeURIComponent(slug)}`;
+        showStatus('ok', `${escapeHtml(dict.status_ok)}<a href="${url}" class="underline font-medium">${escapeHtml(dict.view_post)}</a>`);
+      } catch (err) {
+        console.error(err);
+        showStatus('err', escapeHtml(err.message || String(err)));
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.classList.remove('opacity-60');
+      }
+    }
+
+    async function loadExistingForEdit(slug) {
+      isEditingExisting = true;
+      slugManuallyEdited = true;
+      try {
+        const [indexRes, mdRes] = await Promise.all([
+          fetch('./posts.json', { cache: 'no-cache' }),
+          fetch(`./posts/${encodeURIComponent(slug)}.md`, { cache: 'no-cache' })
+        ]);
+        if (indexRes.ok) {
+          const list = await indexRes.json();
+          const meta = Array.isArray(list) ? list.find((p) => p.slug === slug) : null;
+          if (meta) {
+            titleEl.value = meta.title || '';
+            slugEl.value = meta.slug || slug;
+            dateEl.value = meta.date || todayISO();
+            descEl.value = meta.desc || '';
+            tagsEl.value = Array.isArray(meta.tags) ? meta.tags.join(', ') : '';
+          }
+        }
+        if (mdRes.ok) mdEl.value = await mdRes.text();
+        updatePreview();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      let savedLang = 'en';
+      try {
+        const storedLang = localStorage.getItem('zq_luka_lang');
+        if (storedLang === 'zh' || storedLang === 'en') savedLang = storedLang;
+      } catch (e) {}
+      applyLanguage(savedLang);
+
+      try {
+        const savedToken = localStorage.getItem(TOKEN_KEY);
+        if (savedToken) tokenEl.value = savedToken;
+      } catch (e) {}
+
+      dateEl.value = todayISO();
+
+      const params = new URLSearchParams(window.location.search);
+      const editSlug = (params.get('slug') || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      if (editSlug) {
+        loadExistingForEdit(editSlug);
+      } else {
+        try {
+          const raw = localStorage.getItem(DRAFT_KEY);
+          if (raw) {
+            const d = JSON.parse(raw);
+            titleEl.value = d.title || '';
+            slugEl.value = d.slug || '';
+            if (d.date) dateEl.value = d.date;
+            descEl.value = d.desc || '';
+            tagsEl.value = d.tags || '';
+            mdEl.value = d.body || '';
+            if (d.slug) slugManuallyEdited = true;
+          }
+        } catch (e) {}
+        updatePreview();
+      }
+
+      titleEl.addEventListener('input', () => {
+        if (!slugManuallyEdited) slugEl.value = autoSlug(titleEl.value);
+        updatePreview();
+        saveDraft();
+      });
+      slugEl.addEventListener('input', () => { slugManuallyEdited = true; saveDraft(); });
+      [dateEl, descEl, tagsEl].forEach((el) => el.addEventListener('input', saveDraft));
+      mdEl.addEventListener('input', () => { updatePreview(); saveDraft(); });
+
+      mdEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const s = mdEl.selectionStart;
+          const end = mdEl.selectionEnd;
+          mdEl.value = mdEl.value.slice(0, s) + '  ' + mdEl.value.slice(end);
+          mdEl.setSelectionRange(s + 2, s + 2);
+        }
+      });
+
+      document.getElementById('toolbar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-md]');
+        if (btn) insertMarkdown(btn.getAttribute('data-md'));
+      });
+
+      // Mobile edit/preview tabs
+      const tabEdit = document.getElementById('tabEdit');
+      const tabPreview = document.getElementById('tabPreview');
+      const editorPane = document.getElementById('editorPane');
+      const previewPane = document.getElementById('previewPane');
+      tabEdit.addEventListener('click', () => {
+        editorPane.classList.remove('hidden');
+        previewPane.classList.add('hidden');
+        tabEdit.className = 'px-3 py-1 rounded-md bg-surface dark:bg-surfaceDark text-ink dark:text-inkDark shadow-sm cursor-pointer';
+        tabPreview.className = 'px-3 py-1 rounded-md text-muted dark:text-mutedDark cursor-pointer';
+      });
+      tabPreview.addEventListener('click', () => {
+        updatePreview();
+        editorPane.classList.add('hidden');
+        previewPane.classList.remove('hidden');
+        previewPane.classList.add('flex');
+        tabPreview.className = 'px-3 py-1 rounded-md bg-surface dark:bg-surfaceDark text-ink dark:text-inkDark shadow-sm cursor-pointer';
+        tabEdit.className = 'px-3 py-1 rounded-md text-muted dark:text-mutedDark cursor-pointer';
+      });
+
+      document.getElementById('downloadMdBtn').addEventListener('click', () => {
+        const slug = slugEl.value.trim() || autoSlug(titleEl.value || 'post');
+        const blob = new Blob([mdEl.value], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${slug}.md`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('publishBtn').addEventListener('click', publishPost);
+
+      document.getElementById('clearTokenBtn').addEventListener('click', () => {
+        tokenEl.value = '';
+        try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+        showStatus('info', escapeHtml(i18n[currentLang].token_cleared));
+      });
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+      document.getElementById('langToggle').addEventListener('click', () => {
+        applyLanguage(currentLang === 'en' ? 'zh' : 'en');
+      });
+    });
+  </script>
+</body>
+</html>

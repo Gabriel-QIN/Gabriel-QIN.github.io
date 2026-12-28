@@ -68,16 +68,19 @@
 <body class="bg-paper dark:bg-paperDark text-ink dark:text-inkDark font-sans min-h-screen flex flex-col transition-colors duration-200 selection:bg-accent/15 dark:selection:bg-accentDark/25">
 
   <header class="sticky top-0 z-40 bg-paper/85 dark:bg-paperDark/85 backdrop-blur-md border-b border-line/80 dark:border-lineDark/80">
-    <div class="max-w-3xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-3">
       <a href="../" class="shrink-0 whitespace-nowrap font-serif text-lg font-medium tracking-tight text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_name">
         Zhaohui (Gabriel) Qin
       </a>
       <div class="flex items-center gap-2 shrink-0">
-        <a href="../" class="h-8 px-2.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark inline-flex items-center text-xs font-medium text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors" data-i18n="nav_home">
+        <a href="../" class="hidden sm:inline-flex h-8 px-2.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark items-center text-xs font-medium text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors" data-i18n="nav_home">
           Home
         </a>
         <a href="./" class="h-8 px-2.5 rounded-lg border border-accent/40 dark:border-accentDark/40 bg-accent/[0.06] dark:bg-accentDark/[0.12] inline-flex items-center text-xs font-medium text-accent dark:text-accentDark" data-i18n="nav_blog">
           Blog
+        </a>
+        <a href="write.html" class="h-8 px-2.5 rounded-lg bg-accent dark:bg-accentDark text-white dark:text-paperDark inline-flex items-center gap-1 text-xs font-medium hover:opacity-90 transition-opacity" data-i18n="nav_write">
+          Write
         </a>
         <button id="langToggle" type="button" aria-label="Switch language"
           class="h-8 px-2.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark text-xs font-mono text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors cursor-pointer">
@@ -107,35 +110,16 @@
       </p>
     </header>
 
-    <section class="space-y-4">
-      <div class="flex items-baseline gap-3">
-        <h2 class="font-serif text-xl font-semibold text-ink dark:text-inkDark">2026</h2>
-        <span class="h-px flex-1 bg-line dark:bg-lineDark"></span>
-      </div>
-
-      <ul class="space-y-2">
-        <li>
-          <a href="welcome/"
-            class="group flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 px-4 py-3.5 -mx-4 rounded-xl hover:bg-surface dark:hover:bg-surfaceDark border border-transparent hover:border-line dark:hover:border-lineDark transition-colors">
-            <time datetime="2026-12-28" class="shrink-0 font-mono text-xs text-muted dark:text-mutedDark w-14">12-28</time>
-            <div class="space-y-1 min-w-0">
-              <div class="font-serif text-lg font-medium text-ink dark:text-inkDark group-hover:text-accent dark:group-hover:text-accentDark transition-colors" data-i18n="post_1_title">
-                Happy to share my personal academic website.
-              </div>
-              <p class="text-sm text-muted dark:text-mutedDark leading-relaxed" data-i18n="post_1_desc">
-                A quick hello and overview of my research, publications, and open-source tools.
-              </p>
-            </div>
-          </a>
-        </li>
-      </ul>
-    </section>
+    <div id="postsContainer" class="space-y-10">
+      <p class="text-sm text-muted dark:text-mutedDark" data-i18n="loading">Loading posts…</p>
+    </div>
   </main>
 
   <footer class="max-w-3xl w-full mx-auto px-5 sm:px-8 py-8 border-t border-line dark:border-lineDark flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted dark:text-mutedDark">
     <span data-i18n="footer_copy">© 2026 Zhaohui (Gabriel) Qin. All rights reserved.</span>
     <div class="flex items-center gap-4 font-medium">
       <a href="../" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_home">Home</a>
+      <a href="write.html" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_write">Write</a>
       <a href="https://scholar.google.com/citations?user=sNVNsZkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-accent dark:hover:text-accentDark transition-colors">Google Scholar ↗</a>
     </div>
   </footer>
@@ -147,10 +131,12 @@
         nav_name: 'Zhaohui (Gabriel) Qin',
         nav_home: 'Home',
         nav_blog: 'Blog',
+        nav_write: 'Write',
         blog_title: 'Blog',
         blog_subtitle: 'Notes on AI for biology, protein design, and research.',
-        post_1_title: 'Happy to share my personal academic website.',
-        post_1_desc: 'A quick hello and overview of my research, publications, and open-source tools.',
+        loading: 'Loading posts…',
+        empty: 'No posts yet. Click Write to publish your first Markdown post.',
+        load_error: 'Failed to load posts index.',
         footer_copy: '© 2026 Zhaohui (Gabriel) Qin. All rights reserved.'
       },
       zh: {
@@ -158,19 +144,82 @@
         nav_name: '秦兆辉',
         nav_home: '主页',
         nav_blog: '博客',
+        nav_write: '写文章',
         blog_title: '博客',
         blog_subtitle: '记录AI for Biology、蛋白质设计与科研随笔。',
-        post_1_title: '很高兴分享我的个人学术主页。',
-        post_1_desc: '简单打个招呼，分享我的研究方向、代表性论文与开源工具。',
+        loading: '正在加载文章…',
+        empty: '暂无文章，点击右上角「写文章」开始第一篇。',
+        load_error: '文章索引加载失败。',
         footer_copy: '© 2026秦兆辉 · 保留所有权利'
       }
     };
 
     let currentLang = 'en';
+    let cachedPosts = null;
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
 
     function applyTheme(isDark) {
       document.documentElement.classList.toggle('dark', isDark);
       try { localStorage.setItem('zq_luka_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function renderPosts() {
+      const container = document.getElementById('postsContainer');
+      const dict = i18n[currentLang];
+      if (!container) return;
+
+      if (!Array.isArray(cachedPosts)) return;
+      if (cachedPosts.length === 0) {
+        container.innerHTML = `<p class="text-sm text-muted dark:text-mutedDark">${escapeHtml(dict.empty)}</p>`;
+        return;
+      }
+
+      const sorted = [...cachedPosts].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const groups = new Map();
+      for (const p of sorted) {
+        const year = (p.date || '').slice(0, 4) || 'Notes';
+        if (!groups.has(year)) groups.set(year, []);
+        groups.get(year).push(p);
+      }
+
+      let html = '';
+      for (const [year, items] of groups.entries()) {
+        html += `
+          <section class="space-y-4">
+            <div class="flex items-baseline gap-3">
+              <h2 class="font-serif text-xl font-semibold text-ink dark:text-inkDark">${escapeHtml(year)}</h2>
+              <span class="h-px flex-1 bg-line dark:bg-lineDark"></span>
+            </div>
+            <ul class="space-y-2">
+              ${items.map((p) => {
+                const mmdd = (p.date || '').slice(5, 10) || p.date || '';
+                const tags = Array.isArray(p.tags) && p.tags.length
+                  ? `<div class="flex flex-wrap gap-1.5 pt-1">${p.tags.map((t) => `<span class="px-2 py-0.5 rounded text-[11px] font-mono bg-surfaceSubtle dark:bg-surfaceSubtleDark text-muted dark:text-mutedDark border border-line/70 dark:border-lineDark">${escapeHtml(t)}</span>`).join('')}</div>`
+                  : '';
+                return `
+                  <li>
+                    <a href="post.html?slug=${encodeURIComponent(p.slug)}"
+                      class="group flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 px-4 py-3.5 -mx-4 rounded-xl hover:bg-surface dark:hover:bg-surfaceDark border border-transparent hover:border-line dark:hover:border-lineDark transition-colors">
+                      <time datetime="${escapeHtml(p.date)}" class="shrink-0 font-mono text-xs text-muted dark:text-mutedDark w-14">${escapeHtml(mmdd)}</time>
+                      <div class="space-y-1 min-w-0 flex-1">
+                        <div class="font-serif text-lg font-medium text-ink dark:text-inkDark group-hover:text-accent dark:group-hover:text-accentDark transition-colors">
+                          ${escapeHtml(p.title)}
+                        </div>
+                        ${p.desc ? `<p class="text-sm text-muted dark:text-mutedDark leading-relaxed">${escapeHtml(p.desc)}</p>` : ''}
+                        ${tags}
+                      </div>
+                    </a>
+                  </li>`;
+              }).join('')}
+            </ul>
+          </section>`;
+      }
+      container.innerHTML = html;
     }
 
     function applyLanguage(lang) {
@@ -184,6 +233,22 @@
         if (dict[key] !== undefined) el.textContent = dict[key];
       });
       document.getElementById('langToggle').textContent = lang === 'en' ? '中文' : 'EN';
+      renderPosts();
+    }
+
+    async function loadPosts() {
+      const container = document.getElementById('postsContainer');
+      try {
+        const res = await fetch('./posts.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        cachedPosts = await res.json();
+        renderPosts();
+      } catch (err) {
+        console.error(err);
+        if (container) {
+          container.innerHTML = `<p class="text-sm text-accent dark:text-accentDark">${escapeHtml(i18n[currentLang].load_error)}</p>`;
+        }
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -193,6 +258,7 @@
         if (storedLang === 'zh' || storedLang === 'en') savedLang = storedLang;
       } catch (e) {}
       applyLanguage(savedLang);
+      loadPosts();
 
       document.getElementById('themeToggle').addEventListener('click', () => {
         applyTheme(!document.documentElement.classList.contains('dark'));
