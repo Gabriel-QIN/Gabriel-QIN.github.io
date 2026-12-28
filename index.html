@@ -147,10 +147,12 @@
       <div class="flex items-center gap-3 sm:gap-4">
         <nav class="hidden sm:flex lg:hidden items-center gap-4 text-xs font-medium text-muted dark:text-mutedDark">
           <a href="#about" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_about">About</a>
+          <a href="#education" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_education">Education</a>
           <a href="#news" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_news">News</a>
           <a href="#research" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_research">Research</a>
           <a href="#publications" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_publications">Publications</a>
           <a href="#software" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_software">Software</a>
+          <a href="#awards" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_awards">Awards</a>
         </nav>
 
         <div class="flex items-center gap-2">
@@ -184,9 +186,8 @@
       <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-6 fade-up">
         <!-- Profile Avatar & Name -->
         <div class="flex flex-row lg:flex-col items-center lg:items-start gap-5 lg:gap-4">
-          <div class="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl bg-surfaceSubtle dark:bg-surfaceSubtleDark border border-line dark:border-lineDark flex flex-col items-center justify-center shrink-0 shadow-sm select-none">
-            <span class="font-serif text-3xl lg:text-4xl font-semibold tracking-tight text-ink dark:text-inkDark">ZQ</span>
-            <span class="font-mono text-[9.5px] tracking-widest uppercase text-accent dark:text-accentDark mt-0.5">AI4Bio</span>
+          <div class="w-24 h-24 sm:w-28 sm:h-28 lg:w-36 lg:h-36 rounded-2xl overflow-hidden bg-white border border-line dark:border-lineDark shrink-0 shadow-sm">
+            <img src="assets/avatar.jpg" alt="Zhaohui (Gabriel) Qin" class="w-full h-full object-cover object-top" />
           </div>
 
           <div class="space-y-1.5">
@@ -253,10 +254,12 @@
         <!-- Desktop Scroll-Spy Section Navigation (Luka Template Feature) -->
         <nav id="sideNav" class="hidden lg:flex flex-col gap-2 pt-5 border-t border-line dark:border-lineDark text-sm text-muted dark:text-mutedDark">
           <a href="#about" data-section="about" class="side-nav-link active py-0.5 hover:text-ink dark:hover:text-inkDark" data-i18n="nav_about">About</a>
+          <a href="#education" data-section="education" class="side-nav-link py-0.5 hover:text-ink dark:hover:text-inkDark" data-i18n="nav_education">Education</a>
           <a href="#news" data-section="news" class="side-nav-link py-0.5 hover:text-ink dark:hover:text-inkDark" data-i18n="nav_news">News</a>
           <a href="#research" data-section="research" class="side-nav-link py-0.5 hover:text-ink dark:hover:text-inkDark" data-i18n="nav_research">Research</a>
           <a href="#publications" data-section="publications" class="side-nav-link py-0.5 hover:text-ink dark:hover:text-inkDark" data-i18n="nav_publications">Publications</a>
           <a href="#software" data-section="software" class="side-nav-link py-0.5 hover:text-ink dark:hover:text-inkDark" data-i18n="nav_software">Software</a>
+          <a href="#awards" data-section="awards" class="side-nav-link py-0.5 hover:text-ink dark:hover:text-inkDark" data-i18n="nav_awards">Awards</a>
         </nav>
       </aside>
 
@@ -276,6 +279,48 @@
             <p data-i18n="about_p2">
               I have built open computational methods—such as <strong>unZipro</strong>, <strong>PlantPTM</strong>, and <strong>SLAM</strong>—to accelerate rational molecular discovery and bridge <em>in silico</em> modeling with experimental biology. I am currently exploring generative design of biological molecules, AI agents, and regulatory genomics.
             </p>
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="education" class="scroll-mt-24 space-y-4">
+          <h2 class="font-serif text-2xl font-semibold tracking-tight text-ink dark:text-inkDark pb-2 border-b border-line dark:border-lineDark" data-i18n="sec_education">
+            Education
+          </h2>
+
+          <div class="rounded-xl bg-surface/70 dark:bg-surfaceDark/70 border border-line/80 dark:border-lineDark divide-y divide-line/70 dark:divide-lineDark">
+            <div class="p-4 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-surfaceSubtle dark:bg-surfaceSubtleDark border border-line dark:border-lineDark flex items-center justify-center shrink-0 text-accent dark:text-accentDark">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+              </div>
+              <div class="space-y-0.5">
+                <div class="font-serif text-base font-semibold text-ink dark:text-inkDark" data-i18n="edu_phd_school">
+                  Henan Agricultural University
+                </div>
+                <div class="text-sm text-muted dark:text-mutedDark" data-i18n="edu_phd_degree">
+                  Ph.D.
+                </div>
+              </div>
+            </div>
+            <div class="p-4 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-surfaceSubtle dark:bg-surfaceSubtleDark border border-line dark:border-lineDark flex items-center justify-center shrink-0 text-muted dark:text-mutedDark">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+              </div>
+              <div class="space-y-0.5">
+                <div class="font-serif text-base font-semibold text-ink dark:text-inkDark" data-i18n="edu_ms_school">
+                  Henan Agricultural University
+                </div>
+                <div class="text-sm text-muted dark:text-mutedDark" data-i18n="edu_ms_degree">
+                  M.S.
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -620,6 +665,50 @@
           </div>
         </section>
 
+        <!-- AWARDS & SERVICE -->
+        <section id="awards" class="scroll-mt-24 space-y-5">
+          <h2 class="font-serif text-2xl font-semibold tracking-tight text-ink dark:text-inkDark pb-2 border-b border-line dark:border-lineDark" data-i18n="sec_awards">
+            Awards &amp; Service
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl px-4 py-3.5 flex items-start gap-3">
+              <span class="text-lg leading-none mt-0.5 shrink-0" aria-hidden="true">🏆</span>
+              <div class="text-sm leading-snug text-ink dark:text-inkDark" data-i18n="award_1">
+                <strong>National Scholarship</strong> (2024, 2026)
+              </div>
+            </div>
+
+            <div class="luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl px-4 py-3.5 flex items-start gap-3">
+              <span class="text-lg leading-none mt-0.5 shrink-0" aria-hidden="true">🏅</span>
+              <div class="text-sm leading-snug text-ink dark:text-inkDark" data-i18n="award_2">
+                <strong>Cell Press Scholarship</strong> (2026 · 4 recipients globally per year)
+              </div>
+            </div>
+
+            <div class="luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl px-4 py-3.5 flex items-start gap-3">
+              <span class="text-lg leading-none mt-0.5 shrink-0" aria-hidden="true">🥇</span>
+              <div class="text-sm leading-snug text-ink dark:text-inkDark" data-i18n="award_3">
+                <strong>Merit Student &amp; First-Class Scholarships</strong> (Multiple times)
+              </div>
+            </div>
+
+            <div class="luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl px-4 py-3.5 flex items-start gap-3">
+              <span class="text-lg leading-none mt-0.5 shrink-0" aria-hidden="true">🧬</span>
+              <div class="text-sm leading-snug text-ink dark:text-inkDark" data-i18n="award_4">
+                <strong>Leader, BioLinkX Bioinformatics Association</strong> (2026)
+              </div>
+            </div>
+
+            <div class="luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl px-4 py-3.5 flex items-start gap-3 sm:col-span-2">
+              <span class="text-lg leading-none mt-0.5 shrink-0" aria-hidden="true">📝</span>
+              <div class="text-sm leading-snug text-ink dark:text-inkDark" data-i18n="award_5">
+                <strong>Peer Reviewer</strong> for <em>PLOS Computational Biology</em>, <em>aBIOTECH</em>, and other international journals
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- Minimal Luka Footer -->
         <footer class="pt-8 border-t border-line dark:border-lineDark flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted dark:text-mutedDark">
           <span data-i18n="footer_copy">© 2026 Zhaohui (Gabriel) Qin. All rights reserved.</span>
@@ -718,10 +807,12 @@
         page_title: 'Zhaohui (Gabriel) Qin',
         nav_name: 'Zhaohui (Gabriel) Qin',
         nav_about: 'About',
+        nav_education: 'Education',
         nav_news: 'News',
         nav_research: 'Research',
         nav_publications: 'Publications',
         nav_software: 'Software',
+        nav_awards: 'Awards',
         hero_name: 'Zhaohui (Gabriel) Qin',
         hero_tagline: 'AI for Molecular Biology & Protein Design',
         link_email: 'Email',
@@ -730,6 +821,11 @@
         about_p1: 'Hi, I am Zhaohui (Gabriel) Qin. My research sits at the intersection of artificial intelligence and biology, focusing on systems biology, generative protein design, biological language models, and autonomous AI agents for protein and enzyme engineering.',
         about_p2: 'I have built open computational methods—such as <strong>unZipro</strong>, <strong>PlantPTM</strong>, and <strong>SLAM</strong>—to accelerate rational molecular discovery and bridge <em>in silico</em> modeling with experimental biology. I am currently exploring generative design of biological molecules, AI agents, and regulatory genomics.',
         about_note: '<strong class="font-medium text-ink dark:text-inkDark">Open to collaborations:</strong> I am always happy to discuss potential collaborations in AI for biology, protein engineering, and biological agents. Please feel free to reach out via email.',
+        sec_education: 'Education',
+        edu_phd_school: 'Henan Agricultural University',
+        edu_phd_degree: 'Ph.D.',
+        edu_ms_school: 'Henan Agricultural University',
+        edu_ms_degree: 'M.S.',
         sec_news: 'News & Highlights',
         news_scroll_hint: 'Scroll for more ↕',
         news_1: 'Our paper on <strong>unZipro</strong> — simplifying <em>in silico</em> protein evolution with minimal screening — is published in <em>Molecular Cell</em>, with the public web server live at ZLab.',
@@ -770,6 +866,12 @@
         sw_slam: 'Structure-aware lysine β-hydroxybutyrylation prediction integrating geometric deep learning and protein language models (<em>IJBM</em>, 2024).',
         sw_phytoamp: 'AI-driven discovery, mining, and rational design platform for plant-derived antimicrobial peptides.',
         sw_zymescientist: 'Autonomous scientific AI agent for enzyme engineering, tool orchestration, and closed-loop experimental reasoning, powered by the modular <strong>ZymeKit</strong> MCP toolkit.',
+        sec_awards: 'Awards & Service',
+        award_1: '<strong>National Scholarship</strong> (2024, 2026)',
+        award_2: '<strong>Cell Press Scholarship</strong> (2026 · 4 recipients globally per year)',
+        award_3: '<strong>Merit Student &amp; First-Class Scholarships</strong> (Multiple times)',
+        award_4: '<strong>Leader, BioLinkX Bioinformatics Association</strong> (2026)',
+        award_5: '<strong>Peer Reviewer</strong> for <em>PLOS Computational Biology</em>, <em>aBIOTECH</em>, and other international journals',
         footer_copy: '© 2026 Zhaohui (Gabriel) Qin. All rights reserved.',
         copy_bibtex: 'Copy BibTeX',
         toast_email: 'Email copied to clipboard',
@@ -781,10 +883,12 @@
         page_title: '秦兆辉 (Gabriel)',
         nav_name: '秦兆辉 (Gabriel)',
         nav_about: '简介',
+        nav_education: '教育背景',
         nav_news: '动态',
         nav_research: '研究方向',
         nav_publications: '发表论文',
         nav_software: '软件服务',
+        nav_awards: '荣誉',
         hero_name: '秦兆辉 (Gabriel)',
         hero_tagline: '人工智能 · 分子生物学与蛋白质设计',
         link_email: '电子邮箱',
@@ -793,6 +897,11 @@
         about_p1: '你好，我是秦兆辉（Gabriel）。我的研究处于人工智能与生物学的交叉前沿，主要聚焦于系统生物学、蛋白质生成式设计、生物语言模型，以及面向蛋白质与酶工程的自主科研智能体（AI Agents）。',
         about_p2: '我开发了 <strong>unZipro</strong>、<strong>PlantPTM</strong> 与 <strong>SLAM</strong> 等开放计算方法，致力于加速理性分子发现，并搭建计算机建模与实验生物学之间的桥梁。目前我正重点探索生物分子的生成式设计、科学智能体（AI Agents）与调控基因组学。',
         about_note: '<strong class="font-medium text-ink dark:text-inkDark">欢迎科研合作：</strong>非常欢迎在 AI4Bio、蛋白质工程与生物科学智能体方向开展学术交流与合作，请随时通过邮件联系。',
+        sec_education: '教育背景',
+        edu_phd_school: '河南农业大学（Henan Agricultural University）',
+        edu_phd_degree: '博士',
+        edu_ms_school: '河南农业大学（Henan Agricultural University）',
+        edu_ms_degree: '硕士',
         sec_news: '最新动态',
         news_scroll_hint: '上下滚动查看更多 ↕',
         news_1: '关于 <strong>unZipro</strong>（极简筛选的计算机蛋白质进化框架）的研究成果发表于 <em>Molecular Cell</em>，在线计算服务器已在 ZLab 正式开放。',
@@ -833,6 +942,12 @@
         sw_slam: '结合几何深度学习与蛋白质语言模型的结构感知 Kbhb 修饰预测工具（<em>IJBM</em>, 2024）。',
         sw_phytoamp: '面向植物源抗菌肽的 AI 挖掘与理性从头设计平台。',
         sw_zymescientist: '面向酶工程与蛋白质设计的自主科研智能体，基于模块化 <strong>ZymeKit</strong>（MCP）工具集支持多工具编排与实验闭环推理。',
+        sec_awards: '荣誉与社会兼职',
+        award_1: '<strong>国家奖学金</strong>（2024、2026）',
+        award_2: '<strong>2026 年 Cell Press Scholarship</strong>（全球每年 4 个）',
+        award_3: '多次获得<strong>校三好学生、一等奖学金</strong>等',
+        award_4: '<strong>2026 年届 BioLinkX 生物信息学协会负责人</strong>',
+        award_5: '<em>PLOS Computational Biology</em>、<em>aBIOTECH</em> 等国际期刊<strong>审稿人</strong>',
         footer_copy: '© 2026 秦兆辉 (Gabriel) · 保留所有权利',
         copy_bibtex: '复制 BibTeX',
         toast_email: '邮箱地址已复制',
@@ -1459,7 +1574,7 @@
        7. Scroll-Spy for Luka Sidebar Navigation
        ========================================================================= */
     function initScrollSpy() {
-      const sections = ['about', 'news', 'research', 'publications', 'software'];
+      const sections = ['about', 'education', 'news', 'research', 'publications', 'software', 'awards'];
       const navLinks = document.querySelectorAll('#sideNav .side-nav-link');
 
       const updateActive = () => {
@@ -1470,6 +1585,9 @@
           if (el && el.offsetTop <= scrollY) {
             current = id;
           }
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          current = sections[sections.length - 1];
         }
         navLinks.forEach((link) => {
           link.classList.toggle('active', link.getAttribute('data-section') === current);
