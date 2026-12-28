@@ -295,17 +295,20 @@
           </h2>
 
           <div class="rounded-xl bg-surface/70 dark:bg-surfaceDark/70 border border-line/80 dark:border-lineDark divide-y divide-line/70 dark:divide-lineDark">
-            <div class="p-4 flex items-center gap-4">
+            <div class="p-4 flex items-start sm:items-center gap-4">
               <a href="https://www.henau.edu.cn/" target="_blank" rel="noopener noreferrer"
                 class="w-11 h-11 rounded-xl bg-white border border-line dark:border-lineDark p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs hover:border-accent/60 transition-colors">
                 <img src="assets/logo-hau.png" alt="Henan Agricultural University" class="w-full h-full object-contain" />
               </a>
-              <div class="space-y-0.5 min-w-0">
-                <a href="https://www.henau.edu.cn/" target="_blank" rel="noopener noreferrer"
-                  class="font-serif text-base font-semibold text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors inline-flex items-center gap-1">
-                  <span data-i18n="edu_phd_school">Henan Agricultural University</span>
-                  <span class="text-xs opacity-60">↗</span>
-                </a>
+              <div class="flex-1 min-w-0 space-y-0.5">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                  <a href="https://www.henau.edu.cn/" target="_blank" rel="noopener noreferrer"
+                    class="font-serif text-base font-semibold text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors inline-flex items-center gap-1">
+                    <span data-i18n="edu_phd_school">Henan Agricultural University</span>
+                    <span class="text-xs opacity-60">↗</span>
+                  </a>
+                  <span class="font-mono text-xs text-muted dark:text-mutedDark shrink-0" data-i18n="edu_phd_period">2025 – Present</span>
+                </div>
                 <div class="text-sm font-medium text-ink/85 dark:text-inkDark/85" data-i18n="edu_phd_degree">
                   Ph.D.
                 </div>
@@ -314,17 +317,20 @@
                 </div>
               </div>
             </div>
-            <div class="p-4 flex items-center gap-4">
+            <div class="p-4 flex items-start sm:items-center gap-4">
               <a href="https://www.henau.edu.cn/" target="_blank" rel="noopener noreferrer"
                 class="w-11 h-11 rounded-xl bg-white border border-line dark:border-lineDark p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs hover:border-accent/60 transition-colors">
                 <img src="assets/logo-hau.png" alt="Henan Agricultural University" class="w-full h-full object-contain" />
               </a>
-              <div class="space-y-0.5 min-w-0">
-                <a href="https://www.henau.edu.cn/" target="_blank" rel="noopener noreferrer"
-                  class="font-serif text-base font-semibold text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors inline-flex items-center gap-1">
-                  <span data-i18n="edu_ms_school">Henan Agricultural University</span>
-                  <span class="text-xs opacity-60">↗</span>
-                </a>
+              <div class="flex-1 min-w-0 space-y-0.5">
+                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                  <a href="https://www.henau.edu.cn/" target="_blank" rel="noopener noreferrer"
+                    class="font-serif text-base font-semibold text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors inline-flex items-center gap-1">
+                    <span data-i18n="edu_ms_school">Henan Agricultural University</span>
+                    <span class="text-xs opacity-60">↗</span>
+                  </a>
+                  <span class="font-mono text-xs text-muted dark:text-mutedDark shrink-0" data-i18n="edu_ms_period">2022 – 2025</span>
+                </div>
                 <div class="text-sm font-medium text-ink/85 dark:text-inkDark/85" data-i18n="edu_ms_degree">
                   M.S.
                 </div>
@@ -843,9 +849,11 @@
         about_note: '<strong class="font-semibold text-accent dark:text-accentDark">Open to collaborations:</strong> I am always happy to discuss potential collaborations in AI for biology, protein engineering, and biological agents. Please feel free to reach out via <button type="button" data-copy-email class="font-medium text-accent dark:text-accentDark hover:underline cursor-pointer">email</button>.',
         sec_education: 'Education',
         edu_phd_school: 'Henan Agricultural University',
+        edu_phd_period: '2025 – Present',
         edu_phd_degree: 'Ph.D.',
         edu_phd_advisor: 'Supervised by <a href="https://scholar.google.com/citations?hl=en&user=7sAk_0oAAAAJ" target="_blank" rel="noopener noreferrer" class="text-ink dark:text-inkDark underline decoration-line dark:decoration-lineDark underline-offset-2 hover:text-accent dark:hover:text-accentDark hover:decoration-accent transition-colors">Prof. Zhen Chen</a> and <a href="https://nongxue.henau.edu.cn/a/jiaoshifengcai/zwyz/20200307/4826.html" target="_blank" rel="noopener noreferrer" class="text-ink dark:text-inkDark underline decoration-line dark:decoration-lineDark underline-offset-2 hover:text-accent dark:hover:text-accentDark hover:decoration-accent transition-colors">Prof. Junzhou Li</a>',
         edu_ms_school: 'Henan Agricultural University',
+        edu_ms_period: '2022 – 2025',
         edu_ms_degree: 'M.S.',
         edu_ms_advisor: 'Supervised by <a href="https://scholar.google.com/citations?hl=en&user=7sAk_0oAAAAJ" target="_blank" rel="noopener noreferrer" class="text-ink dark:text-inkDark underline decoration-line dark:decoration-lineDark underline-offset-2 hover:text-accent dark:hover:text-accentDark hover:decoration-accent transition-colors">Prof. Zhen Chen</a>',
         sec_experience: 'Experience',
@@ -922,9 +930,11 @@
         about_note: '<strong class="font-semibold text-accent dark:text-accentDark">欢迎交流合作：</strong>如果你对 AI4Bio、蛋白质工程或生物科研 Agent 感兴趣，欢迎随时发<button type="button" data-copy-email class="font-medium text-accent dark:text-accentDark hover:underline cursor-pointer">邮件</button>交流。',
         sec_education: '教育背景',
         edu_phd_school: '河南农业大学',
+        edu_phd_period: '2025 – 至今',
         edu_phd_degree: '博士',
         edu_phd_advisor: '导师：<a href="https://scholar.google.com/citations?hl=en&user=7sAk_0oAAAAJ" target="_blank" rel="noopener noreferrer" class="text-ink dark:text-inkDark underline decoration-line dark:decoration-lineDark underline-offset-2 hover:text-accent dark:hover:text-accentDark hover:decoration-accent transition-colors">陈震教授</a>、<a href="https://nongxue.henau.edu.cn/a/jiaoshifengcai/zwyz/20200307/4826.html" target="_blank" rel="noopener noreferrer" class="text-ink dark:text-inkDark underline decoration-line dark:decoration-lineDark underline-offset-2 hover:text-accent dark:hover:text-accentDark hover:decoration-accent transition-colors">李俊周教授</a>',
         edu_ms_school: '河南农业大学',
+        edu_ms_period: '2022 – 2025',
         edu_ms_degree: '硕士',
         edu_ms_advisor: '导师：<a href="https://scholar.google.com/citations?hl=en&user=7sAk_0oAAAAJ" target="_blank" rel="noopener noreferrer" class="text-ink dark:text-inkDark underline decoration-line dark:decoration-lineDark underline-offset-2 hover:text-accent dark:hover:text-accentDark hover:decoration-accent transition-colors">陈震教授</a>',
         sec_experience: '科研经历',
