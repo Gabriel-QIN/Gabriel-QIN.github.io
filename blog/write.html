@@ -170,6 +170,10 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
+        <button id="deleteBtn" type="button"
+          class="hidden h-9 px-3.5 rounded-lg border border-red-300 dark:border-red-900/70 bg-red-50/70 dark:bg-red-950/30 text-xs font-medium text-red-700 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-950/60 transition-colors cursor-pointer" data-i18n="btn_delete">
+          Delete Post
+        </button>
         <button id="downloadMdBtn" type="button"
           class="h-9 px-3.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark text-xs font-medium text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 transition-colors cursor-pointer" data-i18n="btn_download">
           Download .md
@@ -291,6 +295,7 @@
         page_heading: 'Write a Post',
         page_sub: 'Live Markdown preview with draft autosave. Add a GitHub token to publish directly to this site.',
         btn_download: 'Download .md',
+        btn_delete: 'Delete Post',
         btn_publish: 'Publish to GitHub',
         label_title: 'Title',
         label_slug: 'Slug (filename)',
@@ -314,6 +319,10 @@
         status_idx: 'Updating blog/posts.json index…',
         status_ok: 'Published! GitHub Pages usually updates within ~30 seconds: ',
         view_post: 'View post ↗',
+        confirm_delete: 'Delete this post permanently from GitHub?',
+        status_del_md: 'Deleting Markdown file from GitHub…',
+        status_del_ok: 'Deleted! GitHub Pages usually updates within ~30 seconds. ',
+        back_to_blog: 'Back to Blog →',
         token_cleared: 'Saved token cleared from this browser.'
       },
       zh: {
@@ -324,6 +333,7 @@
         page_heading: '撰写博客',
         page_sub: '支持实时预览、草稿自动保存，配置GitHub Token后可一键发布上线。',
         btn_download: '导出.md',
+        btn_delete: '删除文章',
         btn_publish: '发布到GitHub',
         label_title: '标题',
         label_slug: '路径标识（文件名）',
@@ -347,6 +357,10 @@
         status_idx: '正在更新blog/posts.json文章索引…',
         status_ok: '发布成功！GitHub Pages约30秒后生效：',
         view_post: '查看文章 ↗',
+        confirm_delete: '确定要从GitHub永久删除这篇文章吗？',
+        status_del_md: '正在从GitHub删除Markdown文件…',
+        status_del_ok: '已删除！GitHub Pages约30秒后生效。',
+        back_to_blog: '返回博客 →',
         token_cleared: '已清除本机保存的Token。'
       }
     };
@@ -594,9 +608,75 @@
       }
     }
 
+    async function deletePost() {
+      const dict = i18n[currentLang];
+      const slug = slugEl.value.trim();
+      const token = tokenEl.value.trim();
+
+      if (!/^[a-z0-9-]+$/.test(slug)) return showStatus('err', escapeHtml(dict.err_slug));
+      if (!token) return showStatus('err', escapeHtml(dict.err_token));
+      if (!window.confirm(dict.confirm_delete)) return;
+
+      try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+
+      const deleteBtn = document.getElementById('deleteBtn');
+      const publishBtn = document.getElementById('publishBtn');
+      deleteBtn.disabled = true;
+      publishBtn.disabled = true;
+      deleteBtn.classList.add('opacity-60');
+      publishBtn.classList.add('opacity-60');
+
+      try {
+        showStatus('info', escapeHtml(dict.status_del_md));
+        const mdPath = `blog/posts/${slug}.md`;
+        const existingMd = await getExistingFile(mdPath, token);
+        if (existingMd && existingMd.sha) {
+          await ghFetch(`/repos/${GH_OWNER}/${GH_REPO}/contents/${mdPath}`, {
+            method: 'DELETE',
+            body: JSON.stringify({
+              message: `Delete blog post: ${slug}`,
+              sha: existingMd.sha,
+              branch: GH_BRANCH
+            })
+          }, token);
+        }
+
+        showStatus('info', escapeHtml(dict.status_idx));
+        const idxPath = 'blog/posts.json';
+        const existingIdx = await getExistingFile(idxPath, token);
+        if (existingIdx && existingIdx.content) {
+          let posts = JSON.parse(base64ToUtf8(existingIdx.content));
+          if (!Array.isArray(posts)) posts = [];
+          posts = posts.filter((p) => p.slug !== slug);
+          await ghFetch(`/repos/${GH_OWNER}/${GH_REPO}/contents/${idxPath}`, {
+            method: 'PUT',
+            body: JSON.stringify({
+              message: `Remove ${slug} from blog index`,
+              content: utf8ToBase64(JSON.stringify(posts, null, 2) + '\n'),
+              branch: GH_BRANCH,
+              sha: existingIdx.sha
+            })
+          }, token);
+        }
+
+        deleteBtn.classList.add('hidden');
+        showStatus('ok', `${escapeHtml(dict.status_del_ok)}<a href="./" class="underline font-medium">${escapeHtml(dict.back_to_blog)}</a>`);
+      } catch (err) {
+        console.error(err);
+        showStatus('err', escapeHtml(err.message || String(err)));
+      } finally {
+        deleteBtn.disabled = false;
+        publishBtn.disabled = false;
+        deleteBtn.classList.remove('opacity-60');
+        publishBtn.classList.remove('opacity-60');
+      }
+    }
+
     async function loadExistingForEdit(slug) {
       isEditingExisting = true;
       slugManuallyEdited = true;
+      const deleteBtn = document.getElementById('deleteBtn');
+      if (deleteBtn) deleteBtn.classList.remove('hidden');
       try {
         const [indexRes, mdRes] = await Promise.all([
           fetch('./posts.json', { cache: 'no-cache' }),
@@ -714,6 +794,7 @@
       });
 
       document.getElementById('publishBtn').addEventListener('click', publishPost);
+      document.getElementById('deleteBtn').addEventListener('click', deletePost);
 
       document.getElementById('clearTokenBtn').addEventListener('click', () => {
         tokenEl.value = '';

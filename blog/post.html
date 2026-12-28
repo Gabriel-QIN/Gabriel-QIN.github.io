@@ -206,6 +206,14 @@
 
       <div id="postContent" class="md-prose text-ink/90 dark:text-inkDark/90"></div>
     </article>
+
+    <section id="commentsSection" class="mt-14 pt-8 border-t border-line dark:border-lineDark space-y-4">
+      <div class="space-y-1">
+        <h2 class="font-serif text-2xl font-semibold tracking-tight text-ink dark:text-inkDark" data-i18n="sec_comments">Comments</h2>
+        <p class="text-xs text-muted dark:text-mutedDark" data-i18n="comments_note">Sign in with GitHub to leave a comment (Markdown supported).</p>
+      </div>
+      <div id="utterancesContainer"></div>
+    </section>
   </main>
 
   <footer class="max-w-3xl w-full mx-auto px-5 sm:px-8 py-8 border-t border-line dark:border-lineDark flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted dark:text-mutedDark">
@@ -227,6 +235,8 @@
         loading: 'Loading…',
         not_found_title: 'Post not found',
         not_found_desc: 'The requested article does not exist or could not be loaded.',
+        sec_comments: 'Comments',
+        comments_note: 'Sign in with GitHub to leave a comment (Markdown supported).',
         footer_copy: '© 2026 Zhaohui (Gabriel) Qin. All rights reserved.'
       },
       zh: {
@@ -238,6 +248,8 @@
         loading: '加载中…',
         not_found_title: '未找到该文章',
         not_found_desc: '文章不存在或暂时无法加载。',
+        sec_comments: '评论',
+        comments_note: '使用GitHub账号登录即可发表评论（支持Markdown语法）。',
         footer_copy: '© 2026秦兆辉 · 保留所有权利'
       }
     };
@@ -254,6 +266,29 @@
     function applyTheme(isDark) {
       document.documentElement.classList.toggle('dark', isDark);
       try { localStorage.setItem('zq_luka_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      const frame = document.querySelector('iframe.utterances-frame');
+      if (frame && frame.contentWindow) {
+        frame.contentWindow.postMessage(
+          { type: 'set-theme', theme: isDark ? 'github-dark' : 'github-light' },
+          'https://utteranc.es'
+        );
+      }
+    }
+
+    function mountComments(slug) {
+      const container = document.getElementById('utterancesContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      const isDark = document.documentElement.classList.contains('dark');
+      const s = document.createElement('script');
+      s.src = 'https://utteranc.es/client.js';
+      s.setAttribute('repo', 'Gabriel-QIN/Gabriel-QIN.github.io');
+      s.setAttribute('issue-term', `blog/${slug}`);
+      s.setAttribute('label', 'blog-comment');
+      s.setAttribute('theme', isDark ? 'github-dark' : 'github-light');
+      s.setAttribute('crossorigin', 'anonymous');
+      s.async = true;
+      container.appendChild(s);
     }
 
     function applyLanguage(lang) {
@@ -312,8 +347,11 @@
         marked.setOptions({ gfm: true, breaks: true });
         const rendered = DOMPurify.sanitize(marked.parse(md));
         document.getElementById('postContent').innerHTML = rendered;
+        mountComments(slug);
       } catch (err) {
         console.error(err);
+        const commentsSection = document.getElementById('commentsSection');
+        if (commentsSection) commentsSection.classList.add('hidden');
         const dict = i18n[currentLang];
         const titleEl = document.getElementById('postTitle');
         titleEl.removeAttribute('data-i18n');
