@@ -167,7 +167,7 @@
         <a href="./" class="h-8 px-2.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark inline-flex items-center text-xs font-medium text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors" data-i18n="nav_blog">
           Blog
         </a>
-        <a id="editLink" href="write.html" class="h-8 px-2.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark inline-flex items-center text-xs font-medium text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors" data-i18n="nav_edit">
+        <a id="editLink" href="write.html" data-author-only class="hidden h-8 px-2.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark items-center text-xs font-medium text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors" data-i18n="nav_edit">
           Edit
         </a>
         <button id="langToggle" type="button" aria-label="Switch language"
@@ -329,6 +329,14 @@
         if (storedLang === 'zh' || storedLang === 'en') savedLang = storedLang;
       } catch (e) {}
       applyLanguage(savedLang);
+      try {
+        if (localStorage.getItem('zq_blog_gh_pat')) {
+          document.querySelectorAll('[data-author-only]').forEach((el) => {
+            el.classList.remove('hidden');
+            el.classList.add('inline-flex');
+          });
+        }
+      } catch (e) {}
       loadPost();
 
       document.getElementById('themeToggle').addEventListener('click', () => {
