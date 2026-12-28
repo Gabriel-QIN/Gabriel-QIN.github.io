@@ -450,7 +450,7 @@
 
             <div class="px-4 sm:px-5 py-2.5 border-t border-line/80 dark:border-lineDark bg-surfaceSubtle/40 dark:bg-surfaceSubtleDark/40 flex items-center justify-between gap-4">
               <div id="carouselDots" class="flex items-center gap-2"></div>
-              <span class="font-mono text-[11px] text-muted dark:text-mutedDark hidden sm:inline" data-i18n="carousel_hint">Hover to pause · Swipe or click arrows</span>
+              <span class="font-mono text-[11px] text-muted dark:text-mutedDark hidden sm:inline" data-i18n="carousel_hint">Auto-playing · Swipe or click arrows</span>
             </div>
           </div>
 
@@ -484,9 +484,9 @@
             <h2 class="font-serif text-2xl font-semibold tracking-tight text-ink dark:text-inkDark" data-i18n="sec_software">
               Software &amp; Web Servers
             </h2>
-            <a href="https://ai4bio.online/Zlab/" target="_blank" rel="noopener noreferrer"
+            <a href="https://ai4bio.online/Zlab/software?lang=en" target="_blank" rel="noopener noreferrer"
               class="text-xs font-medium text-accent dark:text-accentDark hover:underline" data-i18n="zlab_portal_link">
-              ZLab Compute &amp; Web Portal ↗
+              Zlab softwares ↗
             </a>
           </div>
 
@@ -749,7 +749,7 @@
         sec_publications: 'Selected Publications',
         scholar_full: 'Full list on Google Scholar ↗',
         carousel_title: 'Featured Works',
-        carousel_hint: 'Hover to pause · Swipe or click arrows',
+        carousel_hint: 'Auto-playing · Swipe or click arrows',
         filter_all: 'All',
         filter_protein_design: 'Protein design',
         filter_protein_engineering: 'Protein engineering',
@@ -762,7 +762,7 @@
         preview_summary_label: 'Research Summary',
         preview_highlights_label: 'Key Contributions',
         sec_software: 'Software & Web Servers',
-        zlab_portal_link: 'ZLab Compute & Web Portal ↗',
+        zlab_portal_link: 'Zlab softwares ↗',
         status_live: 'Live',
         status_dev: 'In Development',
         sw_unzipro: 'Simplifying <em>in silico</em> protein evolution with minimal experimental screening (<em>Molecular Cell</em>, 2026).',
@@ -812,7 +812,7 @@
         sec_publications: '代表性论文',
         scholar_full: 'Google Scholar 完整列表 ↗',
         carousel_title: '精选工作',
-        carousel_hint: '悬停暂停 · 支持滑动或点击切换',
+        carousel_hint: '自动轮播 · 支持滑动或点击切换',
         filter_all: '全部',
         filter_protein_design: '蛋白质设计',
         filter_protein_engineering: '蛋白质工程',
@@ -825,7 +825,7 @@
         preview_summary_label: '研究摘要',
         preview_highlights_label: '核心贡献',
         sec_software: '开发的软件与在线服务',
-        zlab_portal_link: 'ZLab 计算与服务门户 ↗',
+        zlab_portal_link: 'Zlab softwares ↗',
         status_live: '已上线',
         status_dev: '开发中',
         sw_unzipro: '极简实验筛选的计算机蛋白质定向进化框架（<em>Molecular Cell</em>, 2026）。',
@@ -1218,9 +1218,9 @@
         }
 
         return `
-          <div class="w-full shrink-0 grid grid-cols-1 md:grid-cols-12 items-stretch">
-            <div class="group/slide relative md:col-span-5 bg-white border-b md:border-b-0 md:border-r border-line dark:border-lineDark p-3 flex items-center justify-center">
-              <div class="w-full aspect-[12/7] overflow-hidden rounded-lg flex items-center justify-center bg-white">
+          <div class="w-full shrink-0 grid grid-cols-1 md:grid-cols-12 items-stretch md:min-h-[360px]">
+            <div class="group/slide relative md:col-span-6 bg-white border-b md:border-b-0 md:border-r border-line dark:border-lineDark overflow-hidden min-h-[260px] sm:min-h-[320px] md:min-h-0">
+              <div class="absolute inset-1.5 flex items-center justify-center">
                 <img src="${slide.imgSrc}" alt="${slide.imgAlt}"
                   data-zoom-slide-img="${slide.pubId}"
                   class="w-full h-full object-contain cursor-zoom-in transition-transform duration-300 group-hover/slide:scale-[1.02]"
@@ -1228,7 +1228,7 @@
                 <div class="hidden w-full h-full">${slide.svg}</div>
               </div>
             </div>
-            <div class="md:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="md:col-span-6 p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div class="space-y-2">
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-accent dark:text-accentDark border border-line dark:border-lineDark">${slide.accentLabel}</span>
@@ -1283,8 +1283,11 @@
     function startCarouselAutoPlay() {
       clearInterval(carouselTimer);
       carouselTimer = setInterval(() => {
-        if (!isCarouselPaused) goToSlide(currentSlideIdx + 1);
-      }, 5500);
+        const modalOpen =
+          document.getElementById('paperPreviewModal')?.classList.contains('flex') ||
+          document.getElementById('figureLightbox')?.classList.contains('flex');
+        if (!isCarouselPaused && !modalOpen) goToSlide(currentSlideIdx + 1);
+      }, 4000);
     }
 
     function renderPublications() {
@@ -1573,8 +1576,6 @@
           const previewBtn = e.target.closest('[data-preview]');
           if (previewBtn) openPaperPreview(previewBtn.getAttribute('data-preview'));
         });
-        carouselEl.addEventListener('mouseenter', () => { isCarouselPaused = true; });
-        carouselEl.addEventListener('mouseleave', () => { isCarouselPaused = false; });
 
         let touchStartX = 0;
         const viewport = document.getElementById('carouselViewport');
