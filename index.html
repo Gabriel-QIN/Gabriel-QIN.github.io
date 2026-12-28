@@ -180,21 +180,21 @@
 
   <!-- Luka Two-Column Academic Layout -->
   <div id="top" class="max-w-6xl mx-auto px-5 sm:px-8 py-10 lg:py-14">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
 
       <!-- LEFT STICKY SIDEBAR (Luka Signature Profile + Scroll-Spy Section Nav) -->
       <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-6 fade-up">
         <!-- Profile Avatar & Name -->
         <div class="flex flex-row lg:flex-col items-center lg:items-start gap-5 lg:gap-4">
-          <div class="w-24 h-24 sm:w-28 sm:h-28 lg:w-36 lg:h-36 rounded-2xl overflow-hidden bg-white border border-line dark:border-lineDark shrink-0 shadow-sm">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-2xl overflow-hidden bg-white border border-line dark:border-lineDark shrink-0 shadow-sm">
             <img src="assets/avatar.jpg" alt="Zhaohui (Gabriel) Qin" class="w-full h-full object-cover object-top" />
           </div>
 
-          <div class="space-y-1.5">
-            <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-ink dark:text-inkDark leading-tight" data-i18n="hero_name">
+          <div class="space-y-1.5 min-w-0">
+            <h1 class="font-serif text-[21px] sm:text-[22px] font-semibold tracking-tight text-ink dark:text-inkDark leading-snug" data-i18n="hero_name">
               Zhaohui (Gabriel) Qin
             </h1>
-            <p class="text-sm text-muted dark:text-mutedDark leading-snug" data-i18n="hero_tagline">
+            <p class="text-[13.5px] text-muted dark:text-mutedDark leading-relaxed [text-wrap:balance]" data-i18n="hero_tagline">
               AI for Molecular Biology &amp; Protein Design
             </p>
           </div>
@@ -280,6 +280,10 @@
               I have built open computational methods—such as <strong>unZipro</strong>, <strong>PlantPTM</strong>, and <strong>SLAM</strong>—to accelerate rational molecular discovery and bridge <em>in silico</em> modeling with experimental biology. I am currently exploring generative design of biological molecules, AI agents, and regulatory genomics.
             </p>
           </div>
+
+          <p class="rounded-r-xl rounded-l-sm bg-accent/[0.06] dark:bg-accentDark/[0.10] border-l-[3px] border-accent dark:border-accentDark px-4 py-3 text-sm leading-relaxed text-ink/85 dark:text-inkDark/85" data-i18n="about_note">
+            <strong class="font-semibold text-accent dark:text-accentDark">Open to collaborations:</strong> I am always happy to discuss potential collaborations in AI for biology, protein engineering, and biological agents. Please feel free to reach out via <button type="button" data-copy-email class="font-medium text-accent dark:text-accentDark hover:underline cursor-pointer">email</button>.
+          </p>
         </section>
 
         <!-- EDUCATION -->
@@ -300,8 +304,11 @@
                 <div class="font-serif text-base font-semibold text-ink dark:text-inkDark" data-i18n="edu_phd_school">
                   Henan Agricultural University
                 </div>
-                <div class="text-sm text-muted dark:text-mutedDark" data-i18n="edu_phd_degree">
+                <div class="text-sm font-medium text-ink/85 dark:text-inkDark/85" data-i18n="edu_phd_degree">
                   Ph.D.
+                </div>
+                <div class="text-xs sm:text-sm text-muted dark:text-mutedDark" data-i18n="edu_phd_advisor">
+                  Supervised by Prof. Zhen Chen and Prof. Junzhou Li
                 </div>
               </div>
             </div>
@@ -316,8 +323,11 @@
                 <div class="font-serif text-base font-semibold text-ink dark:text-inkDark" data-i18n="edu_ms_school">
                   Henan Agricultural University
                 </div>
-                <div class="text-sm text-muted dark:text-mutedDark" data-i18n="edu_ms_degree">
+                <div class="text-sm font-medium text-ink/85 dark:text-inkDark/85" data-i18n="edu_ms_degree">
                   M.S.
+                </div>
+                <div class="text-xs sm:text-sm text-muted dark:text-mutedDark" data-i18n="edu_ms_advisor">
+                  Supervised by Prof. Zhen Chen
                 </div>
               </div>
             </div>
@@ -820,12 +830,14 @@
         sec_about: 'About Me',
         about_p1: 'Hi, I am Zhaohui (Gabriel) Qin. My research sits at the intersection of artificial intelligence and biology, focusing on systems biology, generative protein design, biological language models, and autonomous AI agents for protein and enzyme engineering.',
         about_p2: 'I have built open computational methods—such as <strong>unZipro</strong>, <strong>PlantPTM</strong>, and <strong>SLAM</strong>—to accelerate rational molecular discovery and bridge <em>in silico</em> modeling with experimental biology. I am currently exploring generative design of biological molecules, AI agents, and regulatory genomics.',
-        about_note: '<strong class="font-medium text-ink dark:text-inkDark">Open to collaborations:</strong> I am always happy to discuss potential collaborations in AI for biology, protein engineering, and biological agents. Please feel free to reach out via email.',
+        about_note: '<strong class="font-semibold text-accent dark:text-accentDark">Open to collaborations:</strong> I am always happy to discuss potential collaborations in AI for biology, protein engineering, and biological agents. Please feel free to reach out via <button type="button" data-copy-email class="font-medium text-accent dark:text-accentDark hover:underline cursor-pointer">email</button>.',
         sec_education: 'Education',
         edu_phd_school: 'Henan Agricultural University',
         edu_phd_degree: 'Ph.D.',
+        edu_phd_advisor: 'Supervised by Prof. Zhen Chen and Prof. Junzhou Li',
         edu_ms_school: 'Henan Agricultural University',
         edu_ms_degree: 'M.S.',
+        edu_ms_advisor: 'Supervised by Prof. Zhen Chen',
         sec_news: 'News & Highlights',
         news_scroll_hint: 'Scroll for more ↕',
         news_1: 'Our paper on <strong>unZipro</strong> — simplifying <em>in silico</em> protein evolution with minimal screening — is published in <em>Molecular Cell</em>, with the public web server live at ZLab.',
@@ -880,8 +892,8 @@
         no_results: 'No matching publications found.'
       },
       zh: {
-        page_title: '秦兆辉 (Gabriel)',
-        nav_name: '秦兆辉 (Gabriel)',
+        page_title: '秦兆辉',
+        nav_name: '秦兆辉',
         nav_about: '简介',
         nav_education: '教育背景',
         nav_news: '动态',
@@ -889,19 +901,21 @@
         nav_publications: '发表论文',
         nav_software: '软件服务',
         nav_awards: '荣誉',
-        hero_name: '秦兆辉 (Gabriel)',
+        hero_name: '秦兆辉',
         hero_tagline: '人工智能 · 分子生物学与蛋白质设计',
         link_email: '电子邮箱',
         link_copy: '复制',
         sec_about: '个人简介',
-        about_p1: '你好，我是秦兆辉（Gabriel）。我的研究处于人工智能与生物学的交叉前沿，主要聚焦于系统生物学、蛋白质生成式设计、生物语言模型，以及面向蛋白质与酶工程的自主科研智能体（AI Agents）。',
+        about_p1: '你好，我是秦兆辉。我的研究处于人工智能与生物学的交叉前沿，主要聚焦于系统生物学、蛋白质生成式设计、生物语言模型，以及面向蛋白质与酶工程的自主科研智能体（AI Agents）。',
         about_p2: '我开发了 <strong>unZipro</strong>、<strong>PlantPTM</strong> 与 <strong>SLAM</strong> 等开放计算方法，致力于加速理性分子发现，并搭建计算机建模与实验生物学之间的桥梁。目前我正重点探索生物分子的生成式设计、科学智能体（AI Agents）与调控基因组学。',
-        about_note: '<strong class="font-medium text-ink dark:text-inkDark">欢迎科研合作：</strong>非常欢迎在 AI4Bio、蛋白质工程与生物科学智能体方向开展学术交流与合作，请随时通过邮件联系。',
+        about_note: '<strong class="font-semibold text-accent dark:text-accentDark">欢迎科研合作：</strong>非常欢迎在 AI4Bio、蛋白质工程与生物科学智能体方向开展学术交流与合作，请随时通过<button type="button" data-copy-email class="font-medium text-accent dark:text-accentDark hover:underline cursor-pointer">邮件</button>联系。',
         sec_education: '教育背景',
         edu_phd_school: '河南农业大学（Henan Agricultural University）',
         edu_phd_degree: '博士',
+        edu_phd_advisor: '导师：Prof. Zhen Chen & Prof. Junzhou Li',
         edu_ms_school: '河南农业大学（Henan Agricultural University）',
         edu_ms_degree: '硕士',
+        edu_ms_advisor: '导师：Prof. Zhen Chen',
         sec_news: '最新动态',
         news_scroll_hint: '上下滚动查看更多 ↕',
         news_1: '关于 <strong>unZipro</strong>（极简筛选的计算机蛋白质进化框架）的研究成果发表于 <em>Molecular Cell</em>，在线计算服务器已在 ZLab 正式开放。',
@@ -948,7 +962,7 @@
         award_3: '多次获得<strong>校三好学生、一等奖学金</strong>等',
         award_4: '<strong>2026 年届 BioLinkX 生物信息学协会负责人</strong>',
         award_5: '<em>PLOS Computational Biology</em>、<em>aBIOTECH</em> 等国际期刊<strong>审稿人</strong>',
-        footer_copy: '© 2026 秦兆辉 (Gabriel) · 保留所有权利',
+        footer_copy: '© 2026 秦兆辉 · 保留所有权利',
         copy_bibtex: '复制 BibTeX',
         toast_email: '邮箱地址已复制',
         toast_bibtex: 'BibTeX 已复制到剪贴板',
@@ -1619,10 +1633,14 @@
         applyLanguage(currentLang === 'en' ? 'zh' : 'en');
       });
 
-      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      const copyEmail = () => {
         // Reconstruct email at runtime to prevent static HTML scraping
         const addr = ['gabriel', '999104'].join('') + String.fromCharCode(64) + ['gmail', 'com'].join('.');
         copyTextToClipboard(addr, i18n[currentLang].toast_email);
+      };
+      document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-copy-email]')) copyEmail();
       });
 
       const openOrcidProfile = () => {
