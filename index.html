@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zhaohui (Gabriel) Qin</title>
+
+  <!-- Fonts: Newsreader (Editorial Serif), Inter (Body Sans), JetBrains Mono, Noto Serif/Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Newsreader"', '"Noto Serif SC"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            /* Warm minimal Luka palette */
+            paper: '#FAF8F5',
+            paperDark: '#141210',
+            surface: '#FFFFFF',
+            surfaceDark: '#1C1917',
+            surfaceSubtle: '#F3EFEA',
+            surfaceSubtleDark: '#24201D',
+            ink: '#221E1C',
+            inkDark: '#EDE8E1',
+            muted: '#6B625B',
+            mutedDark: '#A3998E',
+            accent: '#B4533C',
+            accentDark: '#E07A5F',
+            line: '#E6DFD6',
+            lineDark: '#2E2925',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Luka entrance animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .fade-up {
+      animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Warm subtle card elevation */
+    .luka-card {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .luka-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px -14px rgba(34, 30, 28, 0.12);
+    }
+    html.dark .luka-card:hover {
+      box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Sidebar active section indicator (Luka style) */
+    .side-nav-link {
+      position: relative;
+      transition: color 0.18s ease, padding-left 0.18s ease;
+    }
+    .side-nav-link::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 0;
+      height: 1.5px;
+      background-color: #B4533C;
+      transform: translateY(-50%);
+      transition: width 0.2s ease;
+    }
+    html.dark .side-nav-link::before {
+      background-color: #E07A5F;
+    }
+    .side-nav-link.active {
+      color: #B4533C;
+      font-weight: 500;
+      padding-left: 16px;
+    }
+    html.dark .side-nav-link.active {
+      color: #E07A5F;
+    }
+    .side-nav-link.active::before {
+      width: 10px;
+    }
+
+    /* Crisp Nature Reviews figure typography */
+    .nature-svg text {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+    }
+
+    /* Smooth carousel track */
+    .carousel-track {
+      display: flex;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    /* Thin warm scrollbar */
+    .thin-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: rgba(107, 98, 91, 0.28);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-paper dark:bg-paperDark text-ink dark:text-inkDark font-sans min-h-screen transition-colors duration-200 selection:bg-accent/15 dark:selection:bg-accentDark/25">
+
+  <!-- Minimal Warm Top Bar (Luka Template Header) -->
+  <header class="sticky top-0 z-40 bg-paper/85 dark:bg-paperDark/85 backdrop-blur-md border-b border-line/80 dark:border-lineDark/80">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+      <a href="#top" class="font-serif text-lg font-medium tracking-tight text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_name">
+        Zhaohui (Gabriel) Qin
+      </a>
+
+      <!-- Mobile quick links -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <nav class="hidden sm:flex lg:hidden items-center gap-4 text-xs font-medium text-muted dark:text-mutedDark">
+          <a href="#about" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_about">About</a>
+          <a href="#news" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_news">News</a>
+          <a href="#research" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_research">Research</a>
+          <a href="#publications" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_publications">Publications</a>
+          <a href="#software" class="hover:text-accent dark:hover:text-accentDark transition-colors" data-i18n="nav_software">Software</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <!-- Language Toggle -->
+          <button id="langToggle" type="button" aria-label="Switch language"
+            class="h-8 px-2.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark text-xs font-mono text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors cursor-pointer">
+            中文
+          </button>
+
+          <!-- Sun / Moon Theme Toggle -->
+          <button id="themeToggle" type="button" aria-label="Toggle color theme"
+            class="w-8 h-8 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark flex items-center justify-center text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors cursor-pointer">
+            <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+            <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Luka Two-Column Academic Layout -->
+  <div id="top" class="max-w-6xl mx-auto px-5 sm:px-8 py-10 lg:py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+      <!-- LEFT STICKY SIDEBAR (Luka Signature Profile + Scroll-Spy Section Nav) -->
+      <aside class="lg:col-span-3 lg:sticky lg:top-24 space-y-6 fade-up">
+        <!-- Profile Avatar & Name -->
+        <div class="flex flex-row lg:flex-col items-center lg:items-start gap-5 lg:gap-4">
+          <div class="w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 rounded-2xl bg-surfaceSubtle dark:bg-surfaceSubtleDark border border-line dark:border-lineDark flex flex-col items-center justify-center shrink-0 shadow-sm select-none">
+            <span class="font-serif text-3xl lg:text-4xl font-semibold tracking-tight text-ink dark:text-inkDark">ZQ</span>
+            <span class="font-mono text-[9.5px] tracking-widest uppercase text-accent dark:text-accentDark mt-0.5">AI4Bio</span>
+          </div>
+
+          <div class="space-y-1.5">
+            <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-ink dark:text-inkDark leading-tight" data-i18n="hero_name">
+              Zhaohui (Gabriel) Qin
+            </h1>
+            <p class="text-sm text-muted dark:text-mutedDark leading-snug" data-i18n="hero_tagline">
+              AI for Molecular Biology &amp; Protein Design
+            </p>
+          </div>
+        </div>
+
+        <!-- Academic & Social Links (Anti-crawler obfuscated Email & ORCID; No Instagram / LinkedIn) -->
+        <div class="flex flex-wrap lg:flex-col gap-2 pt-1">
+          <button id="copyEmailBtn" type="button"
+            class="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs text-muted dark:text-mutedDark bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark hover:border-accent/60 dark:hover:border-accentDark/60 hover:text-accent dark:hover:text-accentDark transition-colors cursor-pointer w-fit lg:w-full">
+            <span class="inline-flex items-center gap-2.5">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span data-i18n="link_email">Email</span>
+            </span>
+            <span class="font-mono text-[10px] opacity-60" data-i18n="link_copy">Copy</span>
+          </button>
+
+          <a href="https://scholar.google.com/citations?user=sNVNsZkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs text-muted dark:text-mutedDark bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark hover:border-accent/60 dark:hover:border-accentDark/60 hover:text-accent dark:hover:text-accentDark transition-colors w-fit lg:w-full">
+            <span class="inline-flex items-center gap-2.5">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+              <span>Google Scholar</span>
+            </span>
+            <span class="opacity-60">↗</span>
+          </a>
+
+          <a href="https://ai4bio.online/Zlab/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs text-muted dark:text-mutedDark bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark hover:border-accent/60 dark:hover:border-accentDark/60 hover:text-accent dark:hover:text-accentDark transition-colors w-fit lg:w-full">
+            <span class="inline-flex items-center gap-2.5">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+              </svg>
+              <span>ZLab</span>
+            </span>
+            <span class="opacity-60">↗</span>
+          </a>
+
+          <button id="orcidBtn" type="button"
+            class="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs text-muted dark:text-mutedDark bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark hover:border-accent/60 dark:hover:border-accentDark/60 hover:text-accent dark:hover:text-accentDark transition-colors cursor-pointer w-fit lg:w-full">
+            <span class="inline-flex items-center gap-2.5">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" fill="#A6CE39" />
+                <circle cx="8.2" cy="7.4" r="1.15" fill="#FFFFFF" />
+                <rect x="7.3" y="9.8" width="1.8" height="7.4" rx="0.5" fill="#FFFFFF" />
+                <path d="M11.2 9.8h3.1c2.4 0 4 1.5 4 3.7s-1.6 3.7-4 3.7h-3.1V9.8zm1.8 1.6v4.2h1.2c1.4 0 2.3-.8 2.3-2.1s-.9-2.1-2.3-2.1H13z" fill="#FFFFFF" />
+              </svg>
+              <span>ORCID</span>
+            </span>
+            <span class="opacity-60">↗</span>
+          </button>
+        </div>
+
+        <!-- Desktop Scroll-Spy Section Navigation (Luka Template Feature) -->
+        <nav id="sideNav" class="hidden lg:flex flex-col gap-2 pt-5 border-t border-line dark:border-lineDark text-sm text-muted dark:text-mutedDark">
+          <a href="#about" data-section="about" class="side-nav-link active py-0.5 hover:text-ink dark:hover:text-inkDark" data-i18n="nav_about">About</a>
+          <a href="#news" data-section="news" class="side-nav-link py-0.5 hover:text-ink dark:hover:text-inkDark" data-i18n="nav_news">News</a>
+          <a href="#research" data-section="research" class="side-nav-link py-0.5 hover:text-ink dark:hover:text-inkDark" data-i18n="nav_research">Research</a>
+          <a href="#publications" data-section="publications" class="side-nav-link py-0.5 hover:text-ink dark:hover:text-inkDark" data-i18n="nav_publications">Publications</a>
+          <a href="#software" data-section="software" class="side-nav-link py-0.5 hover:text-ink dark:hover:text-inkDark" data-i18n="nav_software">Software</a>
+        </nav>
+      </aside>
+
+      <!-- RIGHT MAIN CONTENT COLUMN -->
+      <main class="lg:col-span-9 space-y-16 min-w-0 fade-up">
+
+        <!-- 1. ABOUT ME -->
+        <section id="about" class="scroll-mt-24 space-y-4">
+          <h2 class="font-serif text-2xl font-semibold tracking-tight text-ink dark:text-inkDark pb-2 border-b border-line dark:border-lineDark" data-i18n="sec_about">
+            About Me
+          </h2>
+
+          <div class="space-y-3.5 text-[15px] leading-relaxed text-ink/90 dark:text-inkDark/90">
+            <p data-i18n="about_p1">
+              Hi, I am Zhaohui (Gabriel) Qin. My research sits at the intersection of artificial intelligence and biology, focusing on systems biology, generative protein design, biological language models, and autonomous AI agents for protein and enzyme engineering.
+            </p>
+            <p data-i18n="about_p2">
+              I have built open computational methods—such as <strong>unZipro</strong>, <strong>PlantPTM</strong>, and <strong>SLAM</strong>—to accelerate rational molecular discovery and bridge <em>in silico</em> modeling with experimental biology. I am currently exploring generative design of biological molecules, AI agents, and regulatory genomics.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. NEWS & HIGHLIGHTS (Scrollable Container) -->
+        <section id="news" class="scroll-mt-24 space-y-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-line dark:border-lineDark">
+            <h2 class="font-serif text-2xl font-semibold tracking-tight text-ink dark:text-inkDark" data-i18n="sec_news">
+              News &amp; Highlights
+            </h2>
+            <span class="font-mono text-[11px] text-muted dark:text-mutedDark" data-i18n="news_scroll_hint">
+              Scroll for more ↕
+            </span>
+          </div>
+
+          <div class="max-h-44 overflow-y-auto thin-scroll rounded-xl bg-surface/70 dark:bg-surfaceDark/70 border border-line/80 dark:border-lineDark p-4">
+            <ul class="space-y-3 pr-1">
+              <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 text-sm leading-relaxed">
+                <span class="shrink-0 font-mono text-xs text-accent dark:text-accentDark font-medium w-16">2026.10</span>
+                <span class="text-ink/90 dark:text-inkDark/90" data-i18n="news_1">
+                  Our paper on <strong>unZipro</strong> — simplifying <em>in silico</em> protein evolution with minimal screening — is published in <em>Molecular Cell</em>, with the public web server live at ZLab.
+                </span>
+              </li>
+              <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 text-sm leading-relaxed">
+                <span class="shrink-0 font-mono text-xs text-accent dark:text-accentDark font-medium w-16">2026.10</span>
+                <span class="text-ink/90 dark:text-inkDark/90" data-i18n="news_2">
+                  <strong>PlantPTM</strong>, a deep-learning framework integrating protein language models with multi-view features for plant PTM prediction, is published in <em>Molecular Plant</em>.
+                </span>
+              </li>
+              <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 text-sm leading-relaxed">
+                <span class="shrink-0 font-mono text-xs text-muted dark:text-mutedDark font-medium w-16">2026.03</span>
+                <span class="text-ink/90 dark:text-inkDark/90" data-i18n="news_3">
+                  Our review <em>"AI sheds new light on genome editing"</em> is published in <em>Trends in Biotechnology</em>.
+                </span>
+              </li>
+              <li class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 text-sm leading-relaxed">
+                <span class="shrink-0 font-mono text-xs text-muted dark:text-mutedDark font-medium w-16">2024.11</span>
+                <span class="text-ink/90 dark:text-inkDark/90" data-i18n="news_4">
+                  <strong>SLAM</strong>, our structure-aware protein language model for lysine β-hydroxybutyrylation prediction, is published in <em>International Journal of Biological Macromolecules</em>.
+                </span>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 3. RESEARCH INTERESTS (Nature Reviews Scientific Figures) -->
+        <section id="research" class="scroll-mt-24 space-y-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-line dark:border-lineDark">
+            <h2 class="font-serif text-2xl font-semibold tracking-tight text-ink dark:text-inkDark" data-i18n="sec_research">
+              Research Interests
+            </h2>
+            <span class="font-mono text-[11px] text-muted dark:text-mutedDark" data-i18n="fig_zoom_hint">
+              Click any figure to zoom
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+            <!-- Fig. 01: Systems Biology -->
+            <article class="group luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl overflow-hidden flex flex-col">
+              <div class="relative aspect-[16/9] w-full bg-white border-b border-line dark:border-lineDark overflow-hidden">
+                <div data-zoom-fig="fig-01" class="w-full h-full cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]">
+                  <img id="img-fig-01" src="assets/research-systems-biology.jpg" alt="Systems Biology" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-serif text-lg font-semibold text-ink dark:text-inkDark" data-i18n="res_1_title">Systems Biology</h3>
+                  <span class="font-mono text-[11px] text-muted dark:text-mutedDark">Fig. 01</span>
+                </div>
+                <p class="text-sm text-muted dark:text-mutedDark leading-relaxed" data-i18n="res_1_desc">
+                  Integrating multi-omics data and computational modeling to dissect biological regulation and complex crop traits.
+                </p>
+              </div>
+            </article>
+
+            <!-- Fig. 02: Generative Protein Design -->
+            <article class="group luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl overflow-hidden flex flex-col">
+              <div class="relative aspect-[16/9] w-full bg-white border-b border-line dark:border-lineDark overflow-hidden">
+                <div data-zoom-fig="fig-02" class="w-full h-full cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]">
+                  <img id="img-fig-02" src="assets/research-protein-design.jpg" alt="Generative Protein Design" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-serif text-lg font-semibold text-ink dark:text-inkDark" data-i18n="res_2_title">Generative Protein Design</h3>
+                  <span class="font-mono text-[11px] text-muted dark:text-mutedDark">Fig. 02</span>
+                </div>
+                <p class="text-sm text-muted dark:text-mutedDark leading-relaxed" data-i18n="res_2_desc">
+                  Inverse folding, zero-shot transfer learning, and minimal-screening in silico evolution for enzymes, genome editors, and functional proteins.
+                </p>
+              </div>
+            </article>
+
+            <!-- Fig. 03: Biological Language Models -->
+            <article class="group luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl overflow-hidden flex flex-col">
+              <div class="relative aspect-[16/9] w-full bg-white border-b border-line dark:border-lineDark overflow-hidden">
+                <div data-zoom-fig="fig-03" class="w-full h-full cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]">
+                  <img id="img-fig-03" src="assets/research-bio-lm.jpg" alt="Biological Language Models" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-serif text-lg font-semibold text-ink dark:text-inkDark" data-i18n="res_3_title">Biological Language Models</h3>
+                  <span class="font-mono text-[11px] text-muted dark:text-mutedDark">Fig. 03</span>
+                </div>
+                <p class="text-sm text-muted dark:text-mutedDark leading-relaxed" data-i18n="res_3_desc">
+                  Pretrained foundation models across DNA, RNA, and protein sequences for biological representation learning, decoding, and rational molecular engineering.
+                </p>
+              </div>
+            </article>
+
+            <!-- Fig. 04: AI Agents for Biology -->
+            <article class="group luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl overflow-hidden flex flex-col">
+              <div class="relative aspect-[16/9] w-full bg-white border-b border-line dark:border-lineDark overflow-hidden">
+                <div data-zoom-fig="fig-04" class="w-full h-full cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.02]">
+                  <img id="img-fig-04" src="assets/research-ai-agents.jpg" alt="AI Agents for Biology" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="p-4 sm:p-5 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-serif text-lg font-semibold text-ink dark:text-inkDark" data-i18n="res_4_title">AI Agents for Biology</h3>
+                  <span class="font-mono text-[11px] text-muted dark:text-mutedDark">Fig. 04</span>
+                </div>
+                <p class="text-sm text-muted dark:text-mutedDark leading-relaxed" data-i18n="res_4_desc">
+                  Autonomous scientific agents integrating tool-use, literature reasoning, and closed-loop experimental workflows for enzyme and protein engineering.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- 4. SELECTED PUBLICATIONS (Featured Carousel + Luka Clean Academic List) -->
+        <section id="publications" class="scroll-mt-24 space-y-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-line dark:border-lineDark">
+            <h2 class="font-serif text-2xl font-semibold tracking-tight text-ink dark:text-inkDark" data-i18n="sec_publications">
+              Selected Publications
+            </h2>
+            <a href="https://scholar.google.com/citations?user=sNVNsZkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer"
+              class="text-xs font-medium text-accent dark:text-accentDark hover:underline" data-i18n="scholar_full">
+              Full list on Google Scholar ↗
+            </a>
+          </div>
+
+          <!-- Featured Works Carousel -->
+          <div id="pubCarousel" class="bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-2xl overflow-hidden shadow-sm">
+            <div class="px-4 sm:px-5 py-3 border-b border-line dark:border-lineDark flex items-center justify-between gap-3 bg-surfaceSubtle/60 dark:bg-surfaceSubtleDark/60">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-accent dark:bg-accentDark"></span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-ink dark:text-inkDark" data-i18n="carousel_title">Featured Works</span>
+                <span id="carouselCounter" class="font-mono text-xs text-muted dark:text-mutedDark">01 / 05</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="carouselPrev" type="button" aria-label="Previous paper"
+                  class="w-7 h-7 rounded-md border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark flex items-center justify-center text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/60 transition-colors cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+                <button id="carouselNext" type="button" aria-label="Next paper"
+                  class="w-7 h-7 rounded-md border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark flex items-center justify-center text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/60 transition-colors cursor-pointer">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="carouselViewport" class="overflow-hidden touch-pan-y">
+              <div id="carouselTrack" class="carousel-track"></div>
+            </div>
+
+            <div class="px-4 sm:px-5 py-2.5 border-t border-line/80 dark:border-lineDark bg-surfaceSubtle/40 dark:bg-surfaceSubtleDark/40 flex items-center justify-between gap-4">
+              <div id="carouselDots" class="flex items-center gap-2"></div>
+              <span class="font-mono text-[11px] text-muted dark:text-mutedDark hidden sm:inline" data-i18n="carousel_hint">Hover to pause · Swipe or click arrows</span>
+            </div>
+          </div>
+
+          <!-- Filter Pills & Search -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div id="pubFilters" class="flex flex-wrap items-center gap-1.5 text-xs font-medium">
+              <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg bg-ink text-paper dark:bg-inkDark dark:text-paperDark transition-colors cursor-pointer" data-i18n="filter_all">All</button>
+              <button type="button" data-filter="protein-design" class="filter-btn px-3 py-1.5 rounded-lg bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark text-muted dark:text-mutedDark hover:text-ink dark:hover:text-inkDark transition-colors cursor-pointer" data-i18n="filter_protein_design">Protein design</button>
+              <button type="button" data-filter="protein-engineering" class="filter-btn px-3 py-1.5 rounded-lg bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark text-muted dark:text-mutedDark hover:text-ink dark:hover:text-inkDark transition-colors cursor-pointer" data-i18n="filter_protein_engineering">Protein engineering</button>
+              <button type="button" data-filter="function-prediction" class="filter-btn px-3 py-1.5 rounded-lg bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark text-muted dark:text-mutedDark hover:text-ink dark:hover:text-inkDark transition-colors cursor-pointer" data-i18n="filter_function_prediction">Protein function prediction</button>
+              <button type="button" data-filter="reviews" class="filter-btn px-3 py-1.5 rounded-lg bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark text-muted dark:text-mutedDark hover:text-ink dark:hover:text-inkDark transition-colors cursor-pointer" data-i18n="filter_review">Reviews</button>
+              <button type="button" data-filter="genome-editing" class="filter-btn px-3 py-1.5 rounded-lg bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark text-muted dark:text-mutedDark hover:text-ink dark:hover:text-inkDark transition-colors cursor-pointer" data-i18n="filter_genome_editing">Genome editing</button>
+            </div>
+
+            <div class="relative w-full sm:w-56">
+              <svg class="w-3.5 h-3.5 text-muted dark:text-mutedDark absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input id="pubSearch" type="search" placeholder="Search title, venue, year..."
+                class="w-full pl-8 pr-3 py-1.5 text-xs bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-lg text-ink dark:text-inkDark placeholder:text-muted/70 dark:placeholder:text-mutedDark/70 focus:outline-none focus:border-accent dark:focus:border-accentDark" />
+            </div>
+          </div>
+
+          <!-- Publications List -->
+          <div id="pubList" class="divide-y divide-line dark:divide-lineDark"></div>
+        </section>
+
+        <!-- 5. SOFTWARE & PROJECTS (Luka Minimal Project Cards) -->
+        <section id="software" class="scroll-mt-24 space-y-5">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-line dark:border-lineDark">
+            <h2 class="font-serif text-2xl font-semibold tracking-tight text-ink dark:text-inkDark" data-i18n="sec_software">
+              Software &amp; Web Servers
+            </h2>
+            <a href="https://ai4bio.online/Zlab/" target="_blank" rel="noopener noreferrer"
+              class="text-xs font-medium text-accent dark:text-accentDark hover:underline" data-i18n="zlab_portal_link">
+              ZLab Compute &amp; Web Portal ↗
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- unZipro -->
+            <article class="luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-serif text-lg font-semibold text-ink dark:text-inkDark">unZipro</h3>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span data-i18n="status_live">Live</span>
+                  </span>
+                </div>
+                <p class="text-sm text-muted dark:text-mutedDark leading-relaxed" data-i18n="sw_unzipro">
+                  Simplifying <em>in silico</em> protein evolution with minimal experimental screening (<em>Molecular Cell</em>, 2026).
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-line/70 dark:border-lineDark">
+                <a href="https://ai4bio.online/unZipro/" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">
+                  Web Server ↗
+                </a>
+                <a href="https://github.com/Gabriel-QIN/unZipro" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">
+                  GitHub ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- PlantPTM -->
+            <article class="luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-serif text-lg font-semibold text-ink dark:text-inkDark">PlantPTM</h3>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span data-i18n="status_live">Live</span>
+                  </span>
+                </div>
+                <p class="text-sm text-muted dark:text-mutedDark leading-relaxed" data-i18n="sw_plantptm">
+                  Multi-view deep learning and protein language models for predicting diverse post-translational modification sites in plants (<em>Molecular Plant</em>, 2026).
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-line/70 dark:border-lineDark">
+                <a href="https://ai4bio.online/PlantPTM" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">
+                  Web Server ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- SLAM -->
+            <article class="luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-serif text-lg font-semibold text-ink dark:text-inkDark">SLAM</h3>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span data-i18n="status_live">Live</span>
+                  </span>
+                </div>
+                <p class="text-sm text-muted dark:text-mutedDark leading-relaxed" data-i18n="sw_slam">
+                  Structure-aware lysine β-hydroxybutyrylation prediction integrating geometric deep learning and protein language models (<em>IJBM</em>, 2024).
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-line/70 dark:border-lineDark">
+                <a href="https://ai4bio.online/SLAM/" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">
+                  Web Server ↗
+                </a>
+                <a href="https://github.com/Gabriel-QIN/SLAM" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">
+                  GitHub ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- PhytoAMP -->
+            <article class="luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-serif text-lg font-semibold text-ink dark:text-inkDark">PhytoAMP</h3>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60" data-i18n="status_dev">
+                    In Development
+                  </span>
+                </div>
+                <p class="text-sm text-muted dark:text-mutedDark leading-relaxed" data-i18n="sw_phytoamp">
+                  AI-driven discovery, mining, and rational design platform for plant-derived antimicrobial peptides.
+                </p>
+              </div>
+              <div class="pt-2 border-t border-line/70 dark:border-lineDark">
+                <span class="font-mono text-[11px] text-muted dark:text-mutedDark">Antimicrobial Peptides · AI Design</span>
+              </div>
+            </article>
+
+            <!-- ZymeScientist -->
+            <article class="luka-card bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-xl p-5 flex flex-col justify-between gap-4 sm:col-span-2">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-serif text-lg font-semibold text-ink dark:text-inkDark">ZymeScientist</h3>
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span data-i18n="status_live">Live</span>
+                  </span>
+                </div>
+                <p class="text-sm text-muted dark:text-mutedDark leading-relaxed" data-i18n="sw_zymescientist">
+                  Autonomous scientific AI agent for enzyme engineering, tool orchestration, and closed-loop experimental reasoning, powered by the modular <strong>ZymeKit</strong> MCP toolkit.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line/70 dark:border-lineDark">
+                <div class="flex flex-wrap items-center gap-2">
+                  <a href="https://ai4bio.online/ZymeScientist/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">
+                    Web Server ↗
+                  </a>
+                  <a href="https://ai4bio.online/ZymeScientist/intro" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">
+                    Intro ↗
+                  </a>
+                  <a href="https://github.com/Gabriel-QIN/ZymeKit" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">
+                    <span>ZymeKit</span>
+                    <span class="px-1 py-0.5 rounded text-[10px] font-mono leading-none bg-accent/10 dark:bg-accentDark/15 text-accent dark:text-accentDark">MCP</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+                <span class="font-mono text-[11px] text-muted dark:text-mutedDark">AI Agent · Enzyme Engineering</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Minimal Luka Footer -->
+        <footer class="pt-8 border-t border-line dark:border-lineDark flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted dark:text-mutedDark">
+          <span data-i18n="footer_copy">© 2026 Zhaohui (Gabriel) Qin. All rights reserved.</span>
+          <div class="flex flex-wrap items-center gap-4 font-medium">
+            <a href="https://ai4bio.online/Zlab/" target="_blank" rel="noopener noreferrer" class="hover:text-accent dark:hover:text-accentDark transition-colors">ZLab ↗</a>
+            <button id="footerOrcidBtn" type="button" class="hover:text-accent dark:hover:text-accentDark transition-colors cursor-pointer">ORCID ↗</button>
+            <a href="https://scholar.google.com/citations?user=sNVNsZkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="hover:text-accent dark:hover:text-accentDark transition-colors">Google Scholar ↗</a>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top Button -->
+  <button id="backToTop" type="button" aria-label="Back to top"
+    class="fixed bottom-6 right-6 z-40 w-9 h-9 rounded-full bg-surface/90 dark:bg-surfaceDark/90 backdrop-blur-md border border-line dark:border-lineDark shadow-sm flex items-center justify-center text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark opacity-0 pointer-events-none translate-y-2 transition-all duration-200 cursor-pointer">
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- Interactive Paper Preview Modal -->
+  <div id="paperPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-stone-950/55 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="w-full max-w-2xl max-h-[88vh] bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-line dark:border-lineDark">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="previewVenue" class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-accent dark:text-accentDark truncate">Venue</span>
+          <span id="previewYear" class="font-mono text-xs text-muted dark:text-mutedDark">2026</span>
+        </div>
+        <button id="closePreviewModal" type="button" aria-label="Close" class="px-2 py-1 rounded-md text-xs font-mono text-muted dark:text-mutedDark hover:bg-surfaceSubtle dark:hover:bg-surfaceSubtleDark cursor-pointer">
+          ESC
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto thin-scroll space-y-5">
+        <div class="space-y-2">
+          <h3 id="previewTitle" class="font-serif text-xl font-semibold leading-snug text-ink dark:text-inkDark"></h3>
+          <p id="previewAuthors" class="text-xs sm:text-sm text-muted dark:text-mutedDark leading-relaxed"></p>
+        </div>
+
+        <div class="p-4 rounded-xl bg-surfaceSubtle/70 dark:bg-surfaceSubtleDark/70 border border-line dark:border-lineDark space-y-1.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-accent dark:text-accentDark" data-i18n="preview_summary_label">Research Summary</div>
+          <p id="previewSummary" class="text-sm leading-relaxed text-ink/90 dark:text-inkDark/90"></p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wider text-muted dark:text-mutedDark" data-i18n="preview_highlights_label">Key Contributions</div>
+          <ul id="previewHighlights" class="space-y-1.5 text-sm text-ink/85 dark:text-inkDark/85 list-disc pl-5"></ul>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted dark:text-mutedDark">BibTeX</span>
+            <button id="copyPreviewBibtexBtn" type="button" class="text-xs font-mono text-accent dark:text-accentDark hover:underline cursor-pointer" data-i18n="copy_bibtex">
+              Copy BibTeX
+            </button>
+          </div>
+          <pre id="previewBibtex" class="p-3.5 text-xs font-mono bg-paper dark:bg-paperDark border border-line dark:border-lineDark rounded-xl overflow-x-auto leading-relaxed text-ink dark:text-inkDark"></pre>
+        </div>
+      </div>
+
+      <div id="previewFooterLinks" class="px-6 py-3.5 border-t border-line dark:border-lineDark bg-surfaceSubtle/50 dark:bg-surfaceSubtleDark/50 flex flex-wrap items-center justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Figure Lightbox Modal -->
+  <div id="figureLightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-stone-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="w-full max-w-4xl bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark rounded-2xl shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-line dark:border-lineDark">
+        <h3 id="lightboxTitle" class="font-serif text-base font-semibold text-ink dark:text-inkDark">Figure</h3>
+        <div class="flex items-center gap-3">
+          <button id="lightboxDownloadBtn" type="button" class="px-2.5 py-1 rounded-md bg-surfaceSubtle dark:bg-surfaceSubtleDark font-mono text-xs font-medium text-accent dark:text-accentDark hover:opacity-85 cursor-pointer">
+            ↓ PNG
+          </button>
+          <button id="closeFigureLightbox" type="button" aria-label="Close" class="px-2 py-1 rounded-md font-mono text-xs text-muted dark:text-mutedDark hover:bg-surfaceSubtle dark:hover:bg-surfaceSubtleDark cursor-pointer">
+            ESC
+          </button>
+        </div>
+      </div>
+      <div id="lightboxStage" class="bg-white p-4 sm:p-6 flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 text-xs font-medium bg-ink text-paper dark:bg-inkDark dark:text-paperDark rounded-full shadow-lg">
+    Copied
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. Internationalization Dictionary (EN / 中文)
+       ========================================================================= */
+    const i18n = {
+      en: {
+        page_title: 'Zhaohui (Gabriel) Qin',
+        nav_name: 'Zhaohui (Gabriel) Qin',
+        nav_about: 'About',
+        nav_news: 'News',
+        nav_research: 'Research',
+        nav_publications: 'Publications',
+        nav_software: 'Software',
+        hero_name: 'Zhaohui (Gabriel) Qin',
+        hero_tagline: 'AI for Molecular Biology & Protein Design',
+        link_email: 'Email',
+        link_copy: 'Copy',
+        sec_about: 'About Me',
+        about_p1: 'Hi, I am Zhaohui (Gabriel) Qin. My research sits at the intersection of artificial intelligence and biology, focusing on systems biology, generative protein design, biological language models, and autonomous AI agents for protein and enzyme engineering.',
+        about_p2: 'I have built open computational methods—such as <strong>unZipro</strong>, <strong>PlantPTM</strong>, and <strong>SLAM</strong>—to accelerate rational molecular discovery and bridge <em>in silico</em> modeling with experimental biology. I am currently exploring generative design of biological molecules, AI agents, and regulatory genomics.',
+        about_note: '<strong class="font-medium text-ink dark:text-inkDark">Open to collaborations:</strong> I am always happy to discuss potential collaborations in AI for biology, protein engineering, and biological agents. Please feel free to reach out via email.',
+        sec_news: 'News & Highlights',
+        news_scroll_hint: 'Scroll for more ↕',
+        news_1: 'Our paper on <strong>unZipro</strong> — simplifying <em>in silico</em> protein evolution with minimal screening — is published in <em>Molecular Cell</em>, with the public web server live at ZLab.',
+        news_2: '<strong>PlantPTM</strong>, a deep-learning framework integrating protein language models with multi-view features for plant PTM prediction, is published in <em>Molecular Plant</em>.',
+        news_3: 'Our review <em>"AI sheds new light on genome editing"</em> is published in <em>Trends in Biotechnology</em>.',
+        news_4: '<strong>SLAM</strong>, our structure-aware protein language model for lysine β-hydroxybutyrylation prediction, is published in <em>International Journal of Biological Macromolecules</em>.',
+        sec_research: 'Research Interests',
+        fig_zoom_hint: 'Click any figure to zoom',
+        res_1_title: 'Systems Biology',
+        res_1_desc: 'Integrating multi-omics data and computational modeling to dissect biological regulation and complex crop traits.',
+        res_2_title: 'Generative Protein Design',
+        res_2_desc: 'Inverse folding, zero-shot transfer learning, and minimal-screening in silico evolution for enzymes, genome editors, and functional proteins.',
+        res_3_title: 'Biological Language Models',
+        res_3_desc: 'Pretrained foundation models across DNA, RNA, and protein sequences for biological representation learning, decoding, and rational molecular engineering.',
+        res_4_title: 'AI Agents for Biology',
+        res_4_desc: 'Autonomous scientific agents integrating tool-use, literature reasoning, and closed-loop experimental workflows for enzyme and protein engineering.',
+        sec_publications: 'Selected Publications',
+        scholar_full: 'Full list on Google Scholar ↗',
+        carousel_title: 'Featured Works',
+        carousel_hint: 'Hover to pause · Swipe or click arrows',
+        filter_all: 'All',
+        filter_protein_design: 'Protein design',
+        filter_protein_engineering: 'Protein engineering',
+        filter_function_prediction: 'Protein function prediction',
+        filter_review: 'Reviews',
+        filter_genome_editing: 'Genome editing',
+        search_placeholder: 'Search title, venue, year...',
+        btn_preview: 'Preview',
+        btn_cite: 'Cite',
+        preview_summary_label: 'Research Summary',
+        preview_highlights_label: 'Key Contributions',
+        sec_software: 'Software & Web Servers',
+        zlab_portal_link: 'ZLab Compute & Web Portal ↗',
+        status_live: 'Live',
+        status_dev: 'In Development',
+        sw_unzipro: 'Simplifying <em>in silico</em> protein evolution with minimal experimental screening (<em>Molecular Cell</em>, 2026).',
+        sw_plantptm: 'Multi-view deep learning and protein language models for predicting diverse post-translational modification sites in plants (<em>Molecular Plant</em>, 2026).',
+        sw_slam: 'Structure-aware lysine β-hydroxybutyrylation prediction integrating geometric deep learning and protein language models (<em>IJBM</em>, 2024).',
+        sw_phytoamp: 'AI-driven discovery, mining, and rational design platform for plant-derived antimicrobial peptides.',
+        sw_zymescientist: 'Autonomous scientific AI agent for enzyme engineering, tool orchestration, and closed-loop experimental reasoning, powered by the modular <strong>ZymeKit</strong> MCP toolkit.',
+        footer_copy: '© 2026 Zhaohui (Gabriel) Qin. All rights reserved.',
+        copy_bibtex: 'Copy BibTeX',
+        toast_email: 'Email copied to clipboard',
+        toast_bibtex: 'BibTeX copied to clipboard',
+        toast_png: 'High-res PNG figure exported',
+        no_results: 'No matching publications found.'
+      },
+      zh: {
+        page_title: '秦兆辉 (Gabriel)',
+        nav_name: '秦兆辉 (Gabriel)',
+        nav_about: '简介',
+        nav_news: '动态',
+        nav_research: '研究方向',
+        nav_publications: '发表论文',
+        nav_software: '软件服务',
+        hero_name: '秦兆辉 (Gabriel)',
+        hero_tagline: '人工智能 · 分子生物学与蛋白质设计',
+        link_email: '电子邮箱',
+        link_copy: '复制',
+        sec_about: '个人简介',
+        about_p1: '你好，我是秦兆辉（Gabriel）。我的研究处于人工智能与生物学的交叉前沿，主要聚焦于系统生物学、蛋白质生成式设计、生物语言模型，以及面向蛋白质与酶工程的自主科研智能体（AI Agents）。',
+        about_p2: '我开发了 <strong>unZipro</strong>、<strong>PlantPTM</strong> 与 <strong>SLAM</strong> 等开放计算方法，致力于加速理性分子发现，并搭建计算机建模与实验生物学之间的桥梁。目前我正重点探索生物分子的生成式设计、科学智能体（AI Agents）与调控基因组学。',
+        about_note: '<strong class="font-medium text-ink dark:text-inkDark">欢迎科研合作：</strong>非常欢迎在 AI4Bio、蛋白质工程与生物科学智能体方向开展学术交流与合作，请随时通过邮件联系。',
+        sec_news: '最新动态',
+        news_scroll_hint: '上下滚动查看更多 ↕',
+        news_1: '关于 <strong>unZipro</strong>（极简筛选的计算机蛋白质进化框架）的研究成果发表于 <em>Molecular Cell</em>，在线计算服务器已在 ZLab 正式开放。',
+        news_2: '融合蛋白质语言模型与多视图特征的植物翻译后修饰预测框架 <strong>PlantPTM</strong> 发表于 <em>Molecular Plant</em>。',
+        news_3: '关于人工智能赋能基因编辑的综述 <em>"AI sheds new light on genome editing"</em> 发表于 <em>Trends in Biotechnology</em>。',
+        news_4: '结构感知的赖氨酸 β-羟基丁酰化预测模型 <strong>SLAM</strong> 发表于 <em>International Journal of Biological Macromolecules</em>。',
+        sec_research: '研究方向',
+        fig_zoom_hint: '点击任意配图可放大查看',
+        res_1_title: '系统生物学',
+        res_1_desc: '整合多组学数据与计算建模方法，解析生物调控网络与重要作物复杂农艺性状的形成机制。',
+        res_2_title: '蛋白质生成式设计',
+        res_2_desc: '基于逆折叠、零样本迁移学习与极简筛选的计算机进化策略，面向酶、基因编辑器与功能蛋白开展理性设计。',
+        res_3_title: '生物语言模型',
+        res_3_desc: '面向 DNA、RNA 与蛋白质序列的预训练基础模型，用于生物表征学习、功能解码与分子理性改造。',
+        res_4_title: '生物科学智能体（AI Agents）',
+        res_4_desc: '融合工具调用、文献推理与干湿实验闭环工作流的自主科学智能体，加速酶与蛋白质工程发现。',
+        sec_publications: '代表性论文',
+        scholar_full: 'Google Scholar 完整列表 ↗',
+        carousel_title: '精选工作',
+        carousel_hint: '悬停暂停 · 支持滑动或点击切换',
+        filter_all: '全部',
+        filter_protein_design: '蛋白质设计',
+        filter_protein_engineering: '蛋白质工程',
+        filter_function_prediction: '蛋白质功能预测',
+        filter_review: '综述',
+        filter_genome_editing: '基因组编辑',
+        search_placeholder: '搜索标题、期刊、年份...',
+        btn_preview: '论文预览',
+        btn_cite: '引用',
+        preview_summary_label: '研究摘要',
+        preview_highlights_label: '核心贡献',
+        sec_software: '开发的软件与在线服务',
+        zlab_portal_link: 'ZLab 计算与服务门户 ↗',
+        status_live: '已上线',
+        status_dev: '开发中',
+        sw_unzipro: '极简实验筛选的计算机蛋白质定向进化框架（<em>Molecular Cell</em>, 2026）。',
+        sw_plantptm: '融合蛋白质语言模型与多视图深度学习的植物多类型 PTM 位点预测平台（<em>Molecular Plant</em>, 2026）。',
+        sw_slam: '结合几何深度学习与蛋白质语言模型的结构感知 Kbhb 修饰预测工具（<em>IJBM</em>, 2024）。',
+        sw_phytoamp: '面向植物源抗菌肽的 AI 挖掘与理性从头设计平台。',
+        sw_zymescientist: '面向酶工程与蛋白质设计的自主科研智能体，基于模块化 <strong>ZymeKit</strong>（MCP）工具集支持多工具编排与实验闭环推理。',
+        footer_copy: '© 2026 秦兆辉 (Gabriel) · 保留所有权利',
+        copy_bibtex: '复制 BibTeX',
+        toast_email: '邮箱地址已复制',
+        toast_bibtex: 'BibTeX 已复制到剪贴板',
+        toast_png: '高清 PNG 配图已导出',
+        no_results: '未找到匹配的论文。'
+      }
+    };
+
+    /* =========================================================================
+       2. Verified Publications Dataset
+       ========================================================================= */
+    const publications = [
+      {
+        id: 'unzipro-2026',
+        year: 2026,
+        categories: ['protein-design', 'protein-engineering'],
+        title: 'Simplifying in silico protein evolution with minimal screening by unZipro',
+        authors: 'Z. Qin, S. Zhao, Z. Deng, X. Si, C. Xing, Z. Zhang, Y. Zhang, X. Han, J. Zhang, Z. Chen',
+        journal: 'Molecular Cell',
+        details: '86(20), 4183–4199.e12',
+        doi: 'https://doi.org/10.1016/j.molcel.2026.08.028',
+        server: 'https://ai4bio.online/unZipro/',
+        code: 'https://github.com/Gabriel-QIN/unZipro',
+        summary: 'unZipro streamlines in silico protein directed evolution by combining pretrained evolutionary representations with structure-guided mutation ranking, enabling high-activity protein variants with minimal wet-lab screening.',
+        highlights: [
+          'Achieves high hit rates across diverse enzyme and functional protein engineering tasks with minimal experimental screening.',
+          'Provides an accessible, end-to-end public web server hosted at ZLab (ai4bio.online/unZipro) and open-source PyTorch code.'
+        ],
+        bibtex: `@article{qin2026unzipro,\n  title={Simplifying in silico protein evolution with minimal screening by unZipro},\n  author={Qin, Zhaohui and Zhao, S. and Deng, Z. and Si, X. and Xing, C. and Zhang, Z. and Zhang, Y. and Han, X. and Zhang, J. and Chen, Zhen},\n  journal={Molecular Cell},\n  volume={86},\n  number={20},\n  pages={4183--4199.e12},\n  year={2026},\n  doi={10.1016/j.molcel.2026.08.028}\n}`
+      },
+      {
+        id: 'plantptm-2026',
+        year: 2026,
+        categories: ['function-prediction'],
+        title: 'PlantPTM: A deep-learning framework integrating protein language models with multi-view features for predicting diverse post-translational modification sites in plants',
+        authors: 'G. Dou, K. Wang, Z. Qin, M. Zhang, W. Zhang, C. Miao, J. Li, Z. Chen',
+        journal: 'Molecular Plant',
+        details: '19(10), 1979–1995',
+        doi: 'https://doi.org/10.1016/j.molp.2026.08.002',
+        server: 'https://ai4bio.online/PlantPTM',
+        summary: 'PlantPTM unifies protein language model embeddings with multi-view sequence and structural descriptors to accurately predict multiple post-translational modification types across plant proteomes.',
+        highlights: [
+          'Integrates pretrained PLM representations with multi-view sequence and structural features.',
+          'Supports proteome-wide plant PTM profiling via an interactive public web server.'
+        ],
+        bibtex: `@article{dou2026plantptm,\n  title={PlantPTM: A deep-learning framework integrating protein language models with multi-view features for predicting diverse post-translational modification sites in plants},\n  author={Dou, Gensheng and Wang, Kaiyuan and Qin, Zhaohui and Zhang, Min and Zhang, Wentian and Miao, Chunbo and Li, Junzhou and Chen, Zhen},\n  journal={Molecular Plant},\n  volume={19},\n  number={10},\n  pages={1979--1995},\n  year={2026},\n  doi={10.1016/j.molp.2026.08.002}\n}`
+      },
+      {
+        id: 'tibtech-2026',
+        year: 2026,
+        categories: ['reviews', 'genome-editing'],
+        title: 'AI sheds new light on genome editing',
+        authors: 'Z. Qin, Z. Deng, C. Li, D. Wang, X. Ji, Z. Chen',
+        journal: 'Trends in Biotechnology',
+        details: '44(3), 696–709',
+        doi: 'https://doi.org/10.1016/j.tibtech.2025.07.011',
+        summary: 'A comprehensive review examining how generative AI, biological language models, and deep learning are transforming CRISPR discovery, guide RNA optimization, off-target prediction, and de novo genome editor engineering.',
+        highlights: [
+          'Synthesizes AI advances across Cas protein mining, base/prime editing efficiency prediction, and rational editor design.',
+          'Outlines future opportunities for autonomous AI agents in closed-loop genome editing.'
+        ],
+        bibtex: `@article{qin2026genome,\n  title={AI sheds new light on genome editing},\n  author={Qin, Zhaohui and Deng, Z. and Li, C. and Wang, D. and Ji, X. and Chen, Zhen},\n  journal={Trends in Biotechnology},\n  volume={44},\n  number={3},\n  pages={696--709},\n  year={2026},\n  doi={10.1016/j.tibtech.2025.07.011}\n}`
+      },
+      {
+        id: 'newphytol-2026',
+        year: 2026,
+        categories: ['genome-editing'],
+        title: 'Efficient homologous replacement and deletion of large genomic fragments in plants',
+        authors: 'Z. Zhang, Z. Qin, et al.',
+        journal: 'The New Phytologist',
+        details: '252(1), 209',
+        summary: 'Demonstrates high-efficiency homologous replacement and targeted deletion of large genomic fragments in plants (TJ-PE), expanding precision crop genome engineering capabilities.',
+        highlights: [
+          'Enables precise manipulation of kilobase-scale genomic loci in plant systems.',
+          'Contributes computational design and genomic analysis for large-fragment genome editing.'
+        ],
+        bibtex: `@article{zhang2026newphytol,\n  title={Efficient homologous replacement and deletion of large genomic fragments in plants},\n  author={Zhang, Zhenfei and Qin, Zhaohui and others},\n  journal={The New Phytologist},\n  volume={252},\n  number={1},\n  pages={209},\n  year={2026}\n}`
+      },
+      {
+        id: 'slam-2024',
+        year: 2024,
+        categories: ['function-prediction'],
+        title: 'SLAM: Structure-aware lysine β-hydroxybutyrylation prediction with protein language model',
+        authors: 'Z. Qin, H. Liu, P. Zhao, K. Wang, H. Ren, C. Miao, J. Li, Y.Z. Chen, Z. Chen',
+        journal: 'International Journal of Biological Macromolecules',
+        details: '280, 135741',
+        doi: 'https://doi.org/10.1016/j.ijbiomac.2024.135741',
+        server: 'https://ai4bio.online/SLAM/',
+        code: 'https://github.com/Gabriel-QIN/SLAM',
+        summary: 'SLAM combines 3D structural graph representations with pretrained protein language model embeddings to capture both local spatial microenvironments and global evolutionary context for lysine β-hydroxybutyrylation (Kbhb) site prediction.',
+        highlights: [
+          'Outperforms sequence-only baselines by fusing AlphaFold-predicted 3D geometry with PLM features.',
+          'Released with open-source PyTorch code on GitHub and a public prediction server.'
+        ],
+        bibtex: `@article{qin2024slam,\n  title={SLAM: Structure-aware lysine $\\beta$-hydroxybutyrylation prediction with protein language model},\n  author={Qin, Zhaohui and Liu, H. and Zhao, P. and Wang, K. and Ren, H. and Miao, C. and Li, J. and Chen, Y.Z. and Chen, Zhen},\n  journal={International Journal of Biological Macromolecules},\n  volume={280},\n  pages={135741},\n  year={2024},\n  doi={10.1016/j.ijbiomac.2024.135741}\n}`
+      },
+      {
+        id: 'bib-review-2024',
+        year: 2024,
+        categories: ['reviews'],
+        title: 'Current computational tools for protein lysine acylation site prediction',
+        authors: 'Z. Qin, et al.',
+        journal: 'Briefings in Bioinformatics',
+        details: '25(6), bbae469',
+        doi: 'https://doi.org/10.1093/bib/bbae469',
+        summary: 'A systematic survey and comparative evaluation of machine learning and deep learning tools for predicting diverse protein lysine acylation modifications.',
+        highlights: [
+          'Catalogs feature engineering, deep architectures, and benchmark datasets across lysine acylation types.',
+          'Highlights the emerging impact of structural information and protein language models.'
+        ],
+        bibtex: `@article{qin2024acylation,\n  title={Current computational tools for protein lysine acylation site prediction},\n  author={Qin, Zhaohui and others},\n  journal={Briefings in Bioinformatics},\n  volume={25},\n  number={6},\n  pages={bbae469},\n  year={2024},\n  doi={10.1093/bib/bbae469}\n}`
+      },
+      {
+        id: 'resnetkhib-2023',
+        year: 2023,
+        categories: ['function-prediction'],
+        title: 'ResNetKhib: a novel cell type-specific tool for predicting lysine 2-hydroxyisobutylation sites via transfer learning',
+        authors: 'X. Jia, P. Zhao, F. Li, Z. Qin, H. Ren, J. Li, C. Miao, Q. Zhao, T. Akutsu, G. Dou, Z. Chen',
+        journal: 'Briefings in Bioinformatics',
+        details: '24(2), bbad063',
+        doi: 'https://doi.org/10.1093/bib/bbad063',
+        summary: 'ResNetKhib leverages residual neural networks and transfer learning to enable accurate, cell type-specific prediction of lysine 2-hydroxyisobutylation (Khib) sites.',
+        highlights: [
+          'Addresses small-sample cell type-specific PTM prediction via cross-dataset transfer learning.',
+          'Demonstrates robust generalization across mammalian and plant species.'
+        ],
+        bibtex: `@article{jia2023resnetkhib,\n  title={ResNetKhib: a novel cell type-specific tool for predicting lysine 2-hydroxyisobutylation sites via transfer learning},\n  author={Jia, X. and Zhao, P. and Li, F. and Qin, Zhaohui and Ren, H. and Li, J. and Miao, C. and Zhao, Q. and Akutsu, T. and Dou, G. and Chen, Zhen},\n  journal={Briefings in Bioinformatics},\n  volume={24},\n  number={2},\n  pages={bbad063},\n  year={2023},\n  doi={10.1093/bib/bbad063}\n}`
+      }
+    ];
+
+    const figureMeta = {
+      'fig-01': { titleKey: 'res_1_title', src: 'assets/research-systems-biology.jpg', filename: 'fig01-systems-biology.jpg' },
+      'fig-02': { titleKey: 'res_2_title', src: 'assets/research-protein-design.jpg', filename: 'fig02-generative-protein-design.jpg' },
+      'fig-03': { titleKey: 'res_3_title', src: 'assets/research-bio-lm.jpg', filename: 'fig03-biological-language-models.jpg' },
+      'fig-04': { titleKey: 'res_4_title', src: 'assets/research-ai-agents.jpg', filename: 'fig04-ai-agents-biology.jpg' }
+    };
+
+    /* =========================================================================
+       3. Featured Publications Carousel Slides
+       ========================================================================= */
+    const featuredSlides = [
+      {
+        pubId: 'unzipro-2026',
+        accentLabel: 'Molecular Cell · 2026',
+        imgSrc: 'assets/unZipro.png',
+        imgAlt: 'unZipro Graphical Abstract (Molecular Cell 2026)',
+        svg: `
+          <svg class="nature-svg w-full h-full" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="280" fill="#FFFFFF"/>
+            <text x="20" y="26" font-size="11" font-weight="700" fill="#1E3A5F">unZipro · In Silico Directed Evolution</text>
+            <line x1="32" y1="228" x2="255" y2="228" stroke="#475569" stroke-width="1.2"/>
+            <line x1="32" y1="54" x2="32" y2="228" stroke="#475569" stroke-width="1.2"/>
+            <path d="M 38 214 C 78 210 105 186 132 142 C 158 98 186 72 242 66" fill="none" stroke="#B4533C" stroke-width="2.6"/>
+            <path d="M 38 218 C 86 216 122 206 164 188 C 198 174 220 162 242 154" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4,3"/>
+            <circle cx="132" cy="142" r="4.5" fill="#B4533C"/>
+            <circle cx="188" cy="82" r="5" fill="#B4533C"/>
+            <circle cx="240" cy="66" r="5.5" fill="#D9534F"/>
+            <text x="142" y="248" font-size="9.5" fill="#64748B" text-anchor="middle">Minimal Screening Rounds</text>
+            <text x="218" y="56" font-size="9" font-weight="600" fill="#B4533C">Top Variant</text>
+            <text x="214" y="144" font-size="8.5" fill="#64748B">Baseline</text>
+            <rect x="282" y="48" width="174" height="196" rx="10" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
+            <text x="369" y="70" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">Zero-Shot Ranked Fold</text>
+            <rect x="322" y="92" width="16" height="68" rx="8" fill="#6B8FD4" stroke="#2D4A78" stroke-width="1"/>
+            <rect x="350" y="84" width="16" height="76" rx="8" fill="#8B6BB8" stroke="#4C3575" stroke-width="1"/>
+            <rect x="378" y="98" width="16" height="62" rx="8" fill="#5BA4D8" stroke="#2F6B94" stroke-width="1"/>
+            <circle cx="358" cy="116" r="6" fill="#E06B66" stroke="#FFFFFF" stroke-width="1.5"/>
+            <circle cx="386" cy="132" r="5.5" fill="#E9C46A" stroke="#FFFFFF" stroke-width="1.5"/>
+            <path d="M 330 92 C 336 74 352 74 358 84 M 358 160 C 366 174 380 174 386 160" fill="none" stroke="#475569" stroke-width="1.8"/>
+            <rect x="304" y="196" width="130" height="28" rx="6" fill="#FFFFFF" stroke="#E6DFD6" stroke-width="1"/>
+            <text x="369" y="214" font-size="9" font-weight="600" fill="#B4533C" text-anchor="middle">ai4bio.online/unZipro</text>
+          </svg>`
+      },
+      {
+        pubId: 'plantptm-2026',
+        accentLabel: 'Molecular Plant · 2026',
+        imgSrc: 'assets/mp-cover.png',
+        imgAlt: 'PlantPTM Cover (Molecular Plant 2026)',
+        svg: `
+          <svg class="nature-svg w-full h-full" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="280" fill="#FFFFFF"/>
+            <text x="20" y="26" font-size="11" font-weight="700" fill="#0F766E">PlantPTM · Multi-View Plant PTM Predictor</text>
+            <rect x="26" y="54" width="116" height="44" rx="7" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.1"/>
+            <text x="84" y="74" font-size="9.5" font-weight="600" fill="#115E59" text-anchor="middle">PLM Embeddings</text>
+            <text x="84" y="88" font-size="8.5" fill="#0F766E" text-anchor="middle">ESM / ProtTrans</text>
+            <rect x="26" y="116" width="116" height="44" rx="7" fill="#FAF8F5" stroke="#D6CFC7" stroke-width="1.1"/>
+            <text x="84" y="136" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">Sequence View</text>
+            <text x="84" y="150" font-size="8.5" fill="#6B625B" text-anchor="middle">Local Motifs</text>
+            <rect x="26" y="178" width="116" height="44" rx="7" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.1"/>
+            <text x="84" y="198" font-size="9.5" font-weight="600" fill="#92400E" text-anchor="middle">Structural View</text>
+            <text x="84" y="212" font-size="8.5" fill="#B45309" text-anchor="middle">3D Microenvironment</text>
+            <path d="M 142 76 L 194 138 M 142 138 L 194 138 M 142 200 L 194 138" stroke="#64748B" stroke-width="1.4"/>
+            <rect x="196" y="92" width="106" height="92" rx="10" fill="#221E1C"/>
+            <text x="249" y="132" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">Multi-View</text>
+            <text x="249" y="148" font-size="10" font-weight="700" fill="#E07A5F" text-anchor="middle">Attention</text>
+            <text x="249" y="166" font-size="8.5" fill="#D6CFC7" text-anchor="middle">Fusion Encoder</text>
+            <path d="M 302 138 L 336 138" stroke="#334155" stroke-width="1.6"/>
+            <polygon points="334,134 342,138 334,142" fill="#334155"/>
+            <rect x="346" y="54" width="110" height="170" rx="10" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
+            <text x="401" y="76" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">Plant PTM Sites</text>
+            <rect x="360" y="90" width="82" height="18" rx="4" fill="#2A9D8F"/><text x="401" y="102" font-size="8.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Phosphorylation</text>
+            <rect x="360" y="116" width="82" height="18" rx="4" fill="#4A6FA5"/><text x="401" y="128" font-size="8.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Acetylation</text>
+            <rect x="360" y="142" width="82" height="18" rx="4" fill="#8B6BB8"/><text x="401" y="154" font-size="8.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Ubiquitination</text>
+            <rect x="360" y="168" width="82" height="18" rx="4" fill="#D97757"/><text x="401" y="180" font-size="8.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Crotonylation</text>
+            <text x="401" y="209" font-size="8.5" font-weight="600" fill="#0F766E" text-anchor="middle">ai4bio.online/PlantPTM</text>
+          </svg>`
+      },
+      {
+        pubId: 'tibtech-2026',
+        accentLabel: 'Trends in Biotechnology · 2026',
+        imgSrc: 'assets/TIB.png',
+        imgAlt: 'AI Sheds New Light on Genome Editing (Trends in Biotechnology 2026)',
+        svg: `
+          <svg class="nature-svg w-full h-full" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="280" fill="#FFFFFF"/>
+            <text x="20" y="26" font-size="11" font-weight="700" fill="#4C3575">AI-Guided Genome Editing Paradigm</text>
+            <path d="M 32 146 Q 76 116 120 146 T 208 146 T 296 146 T 384 146 T 448 146" fill="none" stroke="#3B82A6" stroke-width="3"/>
+            <path d="M 32 158 Q 76 188 120 158 T 208 158 T 296 158 T 384 158 T 448 158" fill="none" stroke="#E06B66" stroke-width="3"/>
+            <ellipse cx="240" cy="152" rx="68" ry="44" fill="#8B6BB8" opacity="0.16" stroke="#7051A3" stroke-width="1.6" stroke-dasharray="4,3"/>
+            <text x="240" y="155" font-size="10.5" font-weight="700" fill="#4C3575" text-anchor="middle">AI-Engineered Cas</text>
+            <rect x="30" y="48" width="124" height="44" rx="8" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
+            <text x="92" y="67" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">Cas Mining</text>
+            <text x="92" y="81" font-size="8.5" fill="#6B625B" text-anchor="middle">PLM Homology Search</text>
+            <rect x="178" y="48" width="124" height="44" rx="8" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
+            <text x="240" y="67" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">De Novo Editors</text>
+            <text x="240" y="81" font-size="8.5" fill="#6B625B" text-anchor="middle">Generative Design</text>
+            <rect x="326" y="48" width="124" height="44" rx="8" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
+            <text x="388" y="67" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">gRNA &amp; Off-Target</text>
+            <text x="388" y="81" font-size="8.5" fill="#6B625B" text-anchor="middle">Deep Activity Scoring</text>
+            <rect x="86" y="214" width="136" height="36" rx="8" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1"/>
+            <text x="154" y="236" font-size="9.5" font-weight="600" fill="#B4533C" text-anchor="middle">Base &amp; Prime Editing</text>
+            <rect x="258" y="214" width="136" height="36" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+            <text x="326" y="236" font-size="9.5" font-weight="600" fill="#047857" text-anchor="middle">Closed-Loop Agents</text>
+          </svg>`
+      },
+      {
+        pubId: 'slam-2024',
+        accentLabel: 'IJBM · 2024',
+        imgSrc: 'assets/SLAM.png',
+        imgAlt: 'SLAM Architecture (IJBM 2024)',
+        svg: `
+          <svg class="nature-svg w-full h-full" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="480" height="280" fill="#FFFFFF"/>
+            <text x="20" y="26" font-size="11" font-weight="700" fill="#1E3A5F">SLAM · Structure-Aware Kbhb Prediction</text>
+            <rect x="28" y="52" width="176" height="184" rx="10" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
+            <text x="116" y="72" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">3D Spatial Contact Graph</text>
+            <g stroke="#94A3B8" stroke-width="1.4">
+              <line x1="116" y1="142" x2="72" y2="108"/><line x1="116" y1="142" x2="158" y2="106"/>
+              <line x1="116" y1="142" x2="68" y2="180"/><line x1="116" y1="142" x2="162" y2="182"/>
+              <line x1="72" y1="108" x2="158" y2="106"/><line x1="68" y1="180" x2="162" y2="182"/>
+            </g>
+            <circle cx="72" cy="108" r="9" fill="#7CC4EA" stroke="#3B82A6" stroke-width="1.2"/>
+            <circle cx="158" cy="106" r="9" fill="#6B8FD4" stroke="#2D4A78" stroke-width="1.2"/>
+            <circle cx="68" cy="180" r="9" fill="#8B6BB8" stroke="#4C3575" stroke-width="1.2"/>
+            <circle cx="162" cy="182" r="9" fill="#2A9D8F" stroke="#115E59" stroke-width="1.2"/>
+            <circle cx="116" cy="142" r="14" fill="#B4533C" stroke="#7F2D1D" stroke-width="1.5"/>
+            <text x="116" y="146" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">K</text>
+            <text x="116" y="220" font-size="8.5" fill="#6B625B" text-anchor="middle">AlphaFold2 Geometry + ESM-2</text>
+            <path d="M 212 144 L 252 144" stroke="#334155" stroke-width="1.6"/>
+            <polygon points="250,140 258,144 250,148" fill="#334155"/>
+            <rect x="266" y="52" width="186" height="184" rx="10" fill="#FAF8F5" stroke="#E6DFD6" stroke-width="1.1"/>
+            <text x="359" y="72" font-size="9.5" font-weight="600" fill="#221E1C" text-anchor="middle">Kbhb Site Probability</text>
+            <line x1="292" y1="194" x2="432" y2="194" stroke="#475569" stroke-width="1.2"/>
+            <line x1="292" y1="90" x2="292" y2="194" stroke="#475569" stroke-width="1.2"/>
+            <line x1="292" y1="194" x2="432" y2="90" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,3"/>
+            <path d="M 292 194 Q 302 104 432 92" fill="none" stroke="#B4533C" stroke-width="2.5"/>
+            <text x="366" y="138" font-size="9.5" font-weight="700" fill="#B4533C">SLAM (GNN+PLM)</text>
+            <text x="359" y="220" font-size="8.5" font-weight="600" fill="#B4533C" text-anchor="middle">ai4bio.online/SLAM</text>
+          </svg>`
+      },
+      {
+        pubId: 'bib-review-2024',
+        accentLabel: 'Briefings in Bioinformatics · 2024',
+        imgSrc: 'assets/BIB.png',
+        imgAlt: 'Protein Lysine Acylation Prediction Tools Timeline (Briefings in Bioinformatics 2024)',
+        svg: ''
+      }
+    ];
+
+    /* =========================================================================
+       4. Application State & Utilities
+       ========================================================================= */
+    let currentLang = 'en';
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let activeLightboxFigId = null;
+    let activePreviewPub = null;
+    let toastTimer = null;
+    let currentSlideIdx = 0;
+    let carouselTimer = null;
+    let isCarouselPaused = false;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (err) {
+        console.error('Copy failed:', err);
+      }
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      try {
+        localStorage.setItem('zq_luka_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const dict = i18n[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.title = dict.page_title;
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const searchInput = document.getElementById('pubSearch');
+      if (searchInput) searchInput.placeholder = dict.search_placeholder;
+
+      const langBtn = document.getElementById('langToggle');
+      if (langBtn) langBtn.textContent = lang === 'en' ? '中文' : 'EN';
+
+      renderCarousel();
+      renderPublications();
+    }
+
+    /* =========================================================================
+       5. Publications Rendering (Featured Carousel + Luka Clean Rows)
+       ========================================================================= */
+    function highlightAuthor(authorsStr) {
+      return authorsStr.replace(
+        /Z\. Qin/g,
+        '<strong class="font-semibold text-ink dark:text-inkDark underline decoration-accent/50 dark:decoration-accentDark/50 underline-offset-2">Z. Qin</strong>'
+      );
+    }
+
+    function renderCarousel() {
+      const track = document.getElementById('carouselTrack');
+      const dotsEl = document.getElementById('carouselDots');
+      if (!track || !dotsEl) return;
+
+      const dict = i18n[currentLang];
+      track.innerHTML = featuredSlides.map((slide) => {
+        const pub = publications.find((p) => p.id === slide.pubId);
+        if (!pub) return '';
+
+        const actionBtns = [`
+          <button type="button" data-preview="${pub.id}"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-accent dark:bg-accentDark text-white hover:opacity-90 transition-opacity cursor-pointer">
+            ✦ ${dict.btn_preview}
+          </button>
+        `];
+        if (pub.doi) {
+          actionBtns.push(`<a href="${pub.doi}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">DOI ↗</a>`);
+        }
+        if (pub.server) {
+          actionBtns.push(`<a href="${pub.server}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">Web Server ↗</a>`);
+        }
+        if (pub.code) {
+          actionBtns.push(`<a href="${pub.code}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">Code ↗</a>`);
+        }
+
+        return `
+          <div class="w-full shrink-0 grid grid-cols-1 md:grid-cols-12 items-stretch">
+            <div class="group/slide relative md:col-span-5 bg-white border-b md:border-b-0 md:border-r border-line dark:border-lineDark p-3 flex items-center justify-center">
+              <div class="w-full aspect-[12/7] overflow-hidden rounded-lg flex items-center justify-center bg-white">
+                <img src="${slide.imgSrc}" alt="${slide.imgAlt}"
+                  data-zoom-slide-img="${slide.pubId}"
+                  class="w-full h-full object-contain cursor-zoom-in transition-transform duration-300 group-hover/slide:scale-[1.02]"
+                  onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');" />
+                <div class="hidden w-full h-full">${slide.svg}</div>
+              </div>
+            </div>
+            <div class="md:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-accent dark:text-accentDark border border-line dark:border-lineDark">${slide.accentLabel}</span>
+                  <span class="font-mono text-xs text-muted dark:text-mutedDark">${pub.details}</span>
+                </div>
+                <h3 class="font-serif text-lg sm:text-xl font-semibold leading-snug text-ink dark:text-inkDark">
+                  ${pub.title}
+                </h3>
+                <p class="text-xs sm:text-sm text-muted dark:text-mutedDark leading-relaxed">
+                  ${highlightAuthor(pub.authors)}
+                </p>
+                <p class="text-xs sm:text-sm text-ink/80 dark:text-inkDark/80 leading-relaxed line-clamp-2">
+                  ${pub.summary}
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                ${actionBtns.join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      dotsEl.innerHTML = featuredSlides.map((_, idx) => `
+        <button type="button" data-slide="${idx}" aria-label="Go to slide ${idx + 1}"
+          class="carousel-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === currentSlideIdx ? 'w-6 bg-accent dark:bg-accentDark' : 'w-1.5 bg-line dark:bg-lineDark hover:bg-muted'}">
+        </button>
+      `).join('');
+
+      updateCarouselPosition();
+    }
+
+    function updateCarouselPosition() {
+      const track = document.getElementById('carouselTrack');
+      const counter = document.getElementById('carouselCounter');
+      if (track) track.style.transform = `translateX(-${currentSlideIdx * 100}%)`;
+      if (counter) {
+        counter.textContent = `${String(currentSlideIdx + 1).padStart(2, '0')} / ${String(featuredSlides.length).padStart(2, '0')}`;
+      }
+      document.querySelectorAll('.carousel-dot').forEach((dot, idx) => {
+        const active = idx === currentSlideIdx;
+        dot.className = `carousel-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer ${active ? 'w-6 bg-accent dark:bg-accentDark' : 'w-1.5 bg-line dark:bg-lineDark hover:bg-muted'}`;
+      });
+    }
+
+    function goToSlide(idx) {
+      const total = featuredSlides.length;
+      currentSlideIdx = ((idx % total) + total) % total;
+      updateCarouselPosition();
+    }
+
+    function startCarouselAutoPlay() {
+      clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => {
+        if (!isCarouselPaused) goToSlide(currentSlideIdx + 1);
+      }, 5500);
+    }
+
+    function renderPublications() {
+      const listEl = document.getElementById('pubList');
+      if (!listEl) return;
+
+      const dict = i18n[currentLang];
+      const q = currentSearch.trim().toLowerCase();
+
+      const filtered = publications.filter((pub) => {
+        const matchCat = currentFilter === 'all' || (Array.isArray(pub.categories) && pub.categories.includes(currentFilter));
+        const matchQuery = !q ||
+          pub.title.toLowerCase().includes(q) ||
+          pub.journal.toLowerCase().includes(q) ||
+          pub.authors.toLowerCase().includes(q) ||
+          String(pub.year).includes(q);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="py-8 text-center text-sm text-muted dark:text-mutedDark">${dict.no_results}</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((pub) => {
+        const links = [
+          `<button type="button" data-preview="${pub.id}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-accent dark:text-accentDark hover:bg-accent hover:text-white dark:hover:bg-accentDark dark:hover:text-paperDark transition-colors cursor-pointer">✦ ${dict.btn_preview}</button>`,
+          `<button type="button" data-cite="${pub.id}" class="px-2.5 py-1 rounded-md text-xs font-medium border border-line dark:border-lineDark text-muted dark:text-mutedDark hover:text-ink dark:hover:text-inkDark hover:border-muted transition-colors cursor-pointer">${dict.btn_cite}</button>`
+        ];
+        if (pub.doi) {
+          links.push(`<a href="${pub.doi}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium border border-line dark:border-lineDark text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/60 transition-colors">DOI ↗</a>`);
+        }
+        if (pub.server) {
+          links.push(`<a href="${pub.server}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium border border-line dark:border-lineDark text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/60 transition-colors">Web Server ↗</a>`);
+        }
+        if (pub.code) {
+          links.push(`<a href="${pub.code}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-md text-xs font-medium border border-line dark:border-lineDark text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/60 transition-colors">Code ↗</a>`);
+        }
+
+        return `
+          <article class="py-5 first:pt-2 space-y-2">
+            <h3 class="font-serif text-[17px] font-semibold leading-snug text-ink dark:text-inkDark">
+              ${pub.title}
+            </h3>
+            <p class="text-xs sm:text-sm text-muted dark:text-mutedDark leading-relaxed">
+              ${highlightAuthor(pub.authors)}
+            </p>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pt-0.5">
+              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark border border-line/80 dark:border-lineDark">
+                <em>${pub.journal}</em>
+              </span>
+              <span class="font-mono text-xs text-muted dark:text-mutedDark">${pub.year} · ${pub.details}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1.5">
+              ${links.join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       6. Paper Preview Modal & Figure Lightbox / PNG Export
+       ========================================================================= */
+    function openPaperPreview(pubId) {
+      const pub = publications.find((p) => p.id === pubId);
+      if (!pub) return;
+      activePreviewPub = pub;
+
+      document.getElementById('previewVenue').textContent = pub.journal;
+      document.getElementById('previewYear').textContent = `${pub.year} · ${pub.details}`;
+      document.getElementById('previewTitle').textContent = pub.title;
+      document.getElementById('previewAuthors').innerHTML = highlightAuthor(pub.authors);
+      document.getElementById('previewSummary').textContent = pub.summary;
+      document.getElementById('previewHighlights').innerHTML = pub.highlights.map((h) => `<li>${h}</li>`).join('');
+      document.getElementById('previewBibtex').textContent = pub.bibtex;
+
+      const footerLinks = [];
+      if (pub.doi) footerLinks.push(`<a href="${pub.doi}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-accent dark:bg-accentDark text-white hover:opacity-90 transition-opacity">View Paper (DOI) ↗</a>`);
+      if (pub.server) footerLinks.push(`<a href="${pub.server}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-line dark:border-lineDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">Web Server ↗</a>`);
+      if (pub.code) footerLinks.push(`<a href="${pub.code}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-line dark:border-lineDark text-ink dark:text-inkDark hover:text-accent dark:hover:text-accentDark transition-colors">GitHub Code ↗</a>`);
+      document.getElementById('previewFooterLinks').innerHTML = footerLinks.join('');
+
+      const modal = document.getElementById('paperPreviewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePaperPreview() {
+      const modal = document.getElementById('paperPreviewModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openFigureLightbox(figId) {
+      const meta = figureMeta[figId];
+      if (!meta) return;
+      openImageLightbox(meta.src, i18n[currentLang][meta.titleKey] || figId);
+    }
+
+    function openImageLightbox(src, title) {
+      activeLightboxFigId = null;
+      document.getElementById('lightboxTitle').textContent = title || 'Figure';
+      document.getElementById('lightboxDownloadBtn').classList.add('hidden');
+      const stage = document.getElementById('lightboxStage');
+      stage.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = title || 'Figure';
+      img.className = 'max-h-[75vh] w-auto max-w-full object-contain rounded-lg';
+      stage.appendChild(img);
+
+      const modal = document.getElementById('figureLightbox');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFigureLightbox() {
+      const modal = document.getElementById('figureLightbox');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function downloadSvgAsPng(figId) {
+      const svgEl = document.getElementById(`svg-${figId}`);
+      const meta = figureMeta[figId];
+      if (!svgEl || !meta) return;
+
+      try {
+        const serializer = new XMLSerializer();
+        let source = serializer.serializeToString(svgEl);
+        if (!source.includes('xmlns="http://www.w3.org/2000/svg"')) {
+          source = source.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+        }
+        const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 1600;
+          canvas.height = 900;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+
+          const a = document.createElement('a');
+          a.download = meta.filename;
+          a.href = canvas.toDataURL('image/png');
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast(i18n[currentLang].toast_png);
+        };
+        img.src = url;
+      } catch (err) {
+        console.error('PNG export failed:', err);
+      }
+    }
+
+    /* =========================================================================
+       7. Scroll-Spy for Luka Sidebar Navigation
+       ========================================================================= */
+    function initScrollSpy() {
+      const sections = ['about', 'news', 'research', 'publications', 'software'];
+      const navLinks = document.querySelectorAll('#sideNav .side-nav-link');
+
+      const updateActive = () => {
+        const scrollY = window.scrollY + 140;
+        let current = sections[0];
+        for (const id of sections) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollY) {
+            current = id;
+          }
+        }
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('data-section') === current);
+        });
+      };
+
+      window.addEventListener('scroll', updateActive, { passive: true });
+      updateActive();
+    }
+
+    /* =========================================================================
+       8. Initialization & Event Listeners
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      let savedDark = false;
+      try {
+        const stored = localStorage.getItem('zq_luka_theme');
+        savedDark = stored ? stored === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      } catch (e) {}
+      applyTheme(savedDark);
+      applyLanguage('en');
+      initScrollSpy();
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+
+      document.getElementById('langToggle').addEventListener('click', () => {
+        applyLanguage(currentLang === 'en' ? 'zh' : 'en');
+      });
+
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        // Reconstruct email at runtime to prevent static HTML scraping
+        const addr = ['gabriel', '999104'].join('') + String.fromCharCode(64) + ['gmail', 'com'].join('.');
+        copyTextToClipboard(addr, i18n[currentLang].toast_email);
+      });
+
+      const openOrcidProfile = () => {
+        // Reconstruct ORCID URL at runtime to prevent static HTML scraping
+        const oid = ['0000', '0001', '8490', '5971'].join('-');
+        window.open('https://' + ['orcid', 'org'].join('.') + '/' + oid, '_blank', 'noopener,noreferrer');
+      };
+      document.getElementById('orcidBtn').addEventListener('click', openOrcidProfile);
+      document.getElementById('footerOrcidBtn').addEventListener('click', openOrcidProfile);
+
+      // Filter buttons
+      document.getElementById('pubFilters').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        currentFilter = btn.getAttribute('data-filter');
+
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          const active = b === btn;
+          b.className = active
+            ? 'filter-btn px-3 py-1.5 rounded-lg bg-ink text-paper dark:bg-inkDark dark:text-paperDark transition-colors cursor-pointer'
+            : 'filter-btn px-3 py-1.5 rounded-lg bg-surface dark:bg-surfaceDark border border-line dark:border-lineDark text-muted dark:text-mutedDark hover:text-ink dark:hover:text-inkDark transition-colors cursor-pointer';
+        });
+        renderPublications();
+      });
+
+      document.getElementById('pubSearch').addEventListener('input', (e) => {
+        currentSearch = e.target.value;
+        renderPublications();
+      });
+
+      // Publications actions (Preview & One-click Cite)
+      document.getElementById('pubList').addEventListener('click', (e) => {
+        const previewBtn = e.target.closest('[data-preview]');
+        if (previewBtn) {
+          openPaperPreview(previewBtn.getAttribute('data-preview'));
+          return;
+        }
+        const citeBtn = e.target.closest('[data-cite]');
+        if (citeBtn) {
+          const pub = publications.find((p) => p.id === citeBtn.getAttribute('data-cite'));
+          if (pub) copyTextToClipboard(pub.bibtex, i18n[currentLang].toast_bibtex);
+        }
+      });
+
+      // Featured Publications Carousel controls & touch swipe
+      const carouselEl = document.getElementById('pubCarousel');
+      if (carouselEl) {
+        document.getElementById('carouselPrev').addEventListener('click', () => {
+          goToSlide(currentSlideIdx - 1);
+          startCarouselAutoPlay();
+        });
+        document.getElementById('carouselNext').addEventListener('click', () => {
+          goToSlide(currentSlideIdx + 1);
+          startCarouselAutoPlay();
+        });
+        carouselEl.addEventListener('click', (e) => {
+          const zoomImg = e.target.closest('[data-zoom-slide-img]');
+          if (zoomImg && !zoomImg.classList.contains('hidden')) {
+            const slide = featuredSlides.find((s) => s.pubId === zoomImg.getAttribute('data-zoom-slide-img'));
+            openImageLightbox(zoomImg.src, slide ? slide.imgAlt : 'Featured Work');
+            return;
+          }
+          const dot = e.target.closest('[data-slide]');
+          if (dot) {
+            goToSlide(Number(dot.getAttribute('data-slide')));
+            startCarouselAutoPlay();
+            return;
+          }
+          const previewBtn = e.target.closest('[data-preview]');
+          if (previewBtn) openPaperPreview(previewBtn.getAttribute('data-preview'));
+        });
+        carouselEl.addEventListener('mouseenter', () => { isCarouselPaused = true; });
+        carouselEl.addEventListener('mouseleave', () => { isCarouselPaused = false; });
+
+        let touchStartX = 0;
+        const viewport = document.getElementById('carouselViewport');
+        viewport.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].clientX;
+          isCarouselPaused = true;
+        }, { passive: true });
+        viewport.addEventListener('touchend', (e) => {
+          const deltaX = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(deltaX) > 45) {
+            goToSlide(currentSlideIdx + (deltaX < 0 ? 1 : -1));
+          }
+          isCarouselPaused = false;
+          startCarouselAutoPlay();
+        }, { passive: true });
+
+        startCarouselAutoPlay();
+      }
+
+      // Paper preview modal controls
+      document.getElementById('closePreviewModal').addEventListener('click', closePaperPreview);
+      document.getElementById('paperPreviewModal').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closePaperPreview();
+      });
+      document.getElementById('copyPreviewBibtexBtn').addEventListener('click', () => {
+        if (activePreviewPub) copyTextToClipboard(activePreviewPub.bibtex, i18n[currentLang].toast_bibtex);
+      });
+
+      // Research figures zoom & PNG export
+      document.getElementById('research').addEventListener('click', (e) => {
+        const dlBtn = e.target.closest('[data-download-fig]');
+        if (dlBtn) {
+          downloadSvgAsPng(dlBtn.getAttribute('data-download-fig'));
+          return;
+        }
+        const zoomEl = e.target.closest('[data-zoom-fig]');
+        if (zoomEl) openFigureLightbox(zoomEl.getAttribute('data-zoom-fig'));
+      });
+
+      // Lightbox controls
+      document.getElementById('closeFigureLightbox').addEventListener('click', closeFigureLightbox);
+      document.getElementById('figureLightbox').addEventListener('click', (e) => {
+        if (e.target === e.currentTarget) closeFigureLightbox();
+      });
+      document.getElementById('lightboxDownloadBtn').addEventListener('click', () => {
+        if (activeLightboxFigId) downloadSvgAsPng(activeLightboxFigId);
+      });
+
+      // Floating back-to-top button
+      const backToTopBtn = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        const show = window.scrollY > 320;
+        backToTopBtn.classList.toggle('opacity-0', !show);
+        backToTopBtn.classList.toggle('pointer-events-none', !show);
+        backToTopBtn.classList.toggle('translate-y-2', !show);
+      }, { passive: true });
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Escape key closes modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePaperPreview();
+          closeFigureLightbox();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
