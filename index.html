@@ -162,6 +162,13 @@
         </nav>
 
         <div class="flex items-center gap-2 shrink-0">
+          <!-- Blog link -->
+          <a href="blog/"
+            class="h-8 px-2.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark inline-flex items-center text-xs font-medium text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors"
+            data-i18n="nav_blog">
+            Blog
+          </a>
+
           <!-- Language Toggle -->
           <button id="langToggle" type="button" aria-label="Switch language"
             class="h-8 px-2.5 rounded-lg border border-line dark:border-lineDark bg-surface dark:bg-surfaceDark text-xs font-mono text-muted dark:text-mutedDark hover:text-accent dark:hover:text-accentDark hover:border-accent/50 dark:hover:border-accentDark/50 transition-colors cursor-pointer">
@@ -857,6 +864,7 @@
         nav_publications: 'Publications',
         nav_software: 'Software',
         nav_awards: 'Awards',
+        nav_blog: 'Blog',
         hero_name: 'Zhaohui (Gabriel) Qin',
         hero_tagline: 'AI for Molecular Biology & Protein Design',
         link_email: 'Email',
@@ -937,14 +945,15 @@
         nav_publications: '发表论文',
         nav_software: '软件与工具',
         nav_awards: '荣誉',
+        nav_blog: '博客',
         hero_name: '秦兆辉',
         hero_tagline: 'AI for Biology · 蛋白质设计',
         link_email: '邮箱',
         link_copy: '复制',
         sec_about: '个人简介',
-        about_p1: '你好，我是秦兆辉，研究方向围绕 AI for Biology，重点关注系统生物学、蛋白质从头设计、生物大语言模型，以及用于酶和蛋白质工程的科研智能体。',
-        about_p2: '过去几年，我先后开发了 <strong>unZipro</strong>、<strong>PlantPTM</strong>、<strong>SLAM</strong> 等开源算法与在线平台，希望让计算预测真正落地到湿实验改造中。近期主要关注生物分子的生成式设计、自主科研 Agent 以及调控基因组学。',
-        about_note: '<strong class="font-semibold text-accent dark:text-accentDark">欢迎交流合作：</strong>如果你对 AI4Bio、蛋白质工程或生物科研 Agent 感兴趣，欢迎随时发<button type="button" data-copy-email class="font-medium text-accent dark:text-accentDark hover:underline cursor-pointer">邮件</button>交流。',
+        about_p1: '你好，我是秦兆辉，研究方向围绕AI for Biology，重点关注系统生物学、蛋白质从头设计、生物大语言模型，以及用于酶和蛋白质工程的科研智能体。',
+        about_p2: '过去几年，我先后开发了<strong>unZipro</strong>、<strong>PlantPTM</strong>、<strong>SLAM</strong>等开源算法与在线平台，希望让计算预测真正落地到湿实验改造中。近期主要关注生物分子的生成式设计、自主科研Agent以及调控基因组学。',
+        about_note: '<strong class="font-semibold text-accent dark:text-accentDark">欢迎交流合作：</strong>如果你对AI4Bio、蛋白质工程或生物科研Agent感兴趣，欢迎随时发<button type="button" data-copy-email class="font-medium text-accent dark:text-accentDark hover:underline cursor-pointer">邮件</button>交流。',
         sec_education: '教育背景',
         edu_phd_school: '河南农业大学',
         edu_phd_period: '2025 – 至今',
@@ -960,10 +969,10 @@
         exp_1_advisor: '导师：姜凤超研究员',
         sec_news: '最新动态',
         news_scroll_hint: '滚动查看更多 ↕',
-        news_1: '蛋白质定向进化框架 <strong>unZipro</strong> 发表于 <em>Molecular Cell</em>，支持在极少实验筛选下高效获得优势突变体，在线服务已在 ZLab 上线。',
-        news_2: '植物翻译后修饰预测框架 <strong>PlantPTM</strong> 发表于 <em>Molecular Plant</em>，结合蛋白质语言模型与多视图特征预测多种植物 PTM 位点。',
-        news_3: '关于 AI 与基因编辑的综述 <em>"AI sheds new light on genome editing"</em> 发表于 <em>Trends in Biotechnology</em>。',
-        news_4: '结构感知的赖氨酸 β-羟基丁酰化（Kbhb）预测模型 <strong>SLAM</strong> 发表于 <em>International Journal of Biological Macromolecules</em>。',
+        news_1: '蛋白质定向进化框架<strong>unZipro</strong>发表于<em>Molecular Cell</em>，支持在极少实验筛选下高效获得优势突变体，在线服务已在ZLab上线。',
+        news_2: '植物翻译后修饰预测框架<strong>PlantPTM</strong>发表于<em>Molecular Plant</em>，结合蛋白质语言模型与多视图特征预测多种植物PTM位点。',
+        news_3: '关于AI与基因编辑的综述<em>"AI sheds new light on genome editing"</em>发表于<em>Trends in Biotechnology</em>。',
+        news_4: '结构感知的赖氨酸β-羟基丁酰化（Kbhb）预测模型<strong>SLAM</strong>发表于<em>International Journal of Biological Macromolecules</em>。',
         sec_research: '研究方向',
         fig_zoom_hint: '点击图片查看大图',
         res_1_title: '系统生物学',
@@ -971,7 +980,7 @@
         res_3_title: '生物语言模型',
         res_4_title: '生物科研智能体',
         sec_publications: '代表性论文',
-        scholar_full: 'Google Scholar 全部论文 ↗',
+        scholar_full: 'Google Scholar全部论文 ↗',
         carousel_title: '精选工作',
         carousel_hint: '自动轮播 · 左右滑动或点击切换',
         filter_all: '全部',
@@ -990,20 +999,20 @@
         status_live: '已上线',
         status_dev: '开发中',
         sw_unzipro: '少样本筛选的蛋白质定向进化与突变排序框架（<em>Molecular Cell</em>, 2026）。',
-        sw_plantptm: '基于蛋白质语言模型与多视图特征的植物 PTM 位点预测平台（<em>Molecular Plant</em>, 2026）。',
-        sw_slam: '融合三维结构信息与蛋白质语言模型的 Kbhb 修饰位点预测工具（<em>IJBM</em>, 2024）。',
-        sw_phytoamp: '植物源抗菌肽的 AI 挖掘与从头设计平台。',
-        sw_zymescientist: '面向酶工程的科研智能体，基于 <strong>ZymeKit</strong>（MCP）工具集实现多工具协同调用与设计迭代。',
+        sw_plantptm: '基于蛋白质语言模型与多视图特征的植物PTM位点预测平台（<em>Molecular Plant</em>, 2026）。',
+        sw_slam: '融合三维结构信息与蛋白质语言模型的Kbhb修饰位点预测工具（<em>IJBM</em>, 2024）。',
+        sw_phytoamp: '植物源抗菌肽的AI挖掘与从头设计平台。',
+        sw_zymescientist: '面向酶工程的科研智能体，基于<strong>ZymeKit</strong>（MCP）工具集实现多工具协同调用与设计迭代。',
         sec_awards: '荣誉与社会兼职',
         award_1: '<strong>国家奖学金</strong>（2024、2026）',
-        award_2: '<strong>Cell Press Scholarship</strong>（2026，全球每年 4 人）',
+        award_2: '<strong>Cell Press Scholarship</strong>（2026，全球每年4人）',
         award_3: '多次获评<strong>校三好学生、一等奖学金</strong>等',
-        award_4: '<strong>BioLinkX 生物信息学协会部长</strong>（2026 届）',
-        award_5: '<em>PLOS Computational Biology</em>、<em>aBIOTECH</em> 等国际期刊<strong>审稿人</strong>',
-        footer_copy: '© 2026 秦兆辉 · 保留所有权利',
-        copy_bibtex: '复制 BibTeX',
+        award_4: '<strong>BioLinkX生物信息学协会部长</strong>（2026届）',
+        award_5: '<em>PLOS Computational Biology</em>、<em>aBIOTECH</em>等国际期刊<strong>审稿人</strong>',
+        footer_copy: '© 2026秦兆辉 · 保留所有权利',
+        copy_bibtex: '复制BibTeX',
         toast_email: '已复制邮箱地址',
-        toast_bibtex: '已复制 BibTeX',
+        toast_bibtex: '已复制BibTeX',
         no_results: '未找到匹配的论文'
       }
     };
@@ -1011,6 +1020,15 @@
     /* =========================================================================
        2. Verified Publications Dataset
        ========================================================================= */
+    const journalLinks = {
+      'Molecular Cell': 'https://www.cell.com/molecular-cell/home',
+      'Molecular Plant': 'https://www.cell.com/molecular-plant/home',
+      'Trends in Biotechnology': 'https://www.cell.com/trends/biotechnology/home',
+      'The New Phytologist': 'https://nph.onlinelibrary.wiley.com/journal/14698137',
+      'International Journal of Biological Macromolecules': 'https://www.sciencedirect.com/journal/international-journal-of-biological-macromolecules',
+      'Briefings in Bioinformatics': 'https://academic.oup.com/bib'
+    };
+
     const publications = [
       {
         id: 'unzipro-2026',
@@ -1300,7 +1318,10 @@
             <div class="md:col-span-6 p-5 sm:p-6 flex flex-col justify-between gap-4">
               <div class="space-y-2">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-accent dark:text-accentDark border border-line dark:border-lineDark">${slide.accentLabel}</span>
+                  ${journalLinks[pub.journal]
+                    ? `<a href="${journalLinks[pub.journal]}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-accent dark:text-accentDark border border-line dark:border-lineDark hover:border-accent/60 transition-colors"><span>${slide.accentLabel}</span><span class="text-[10px] opacity-70">↗</span></a>`
+                    : `<span class="px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-accent dark:text-accentDark border border-line dark:border-lineDark">${slide.accentLabel}</span>`
+                  }
                   <span class="font-mono text-xs text-muted dark:text-mutedDark">${pub.details}</span>
                 </div>
                 <h3 class="font-serif text-lg sm:text-xl font-semibold leading-snug text-ink dark:text-inkDark">
@@ -1405,9 +1426,10 @@
               ${highlightAuthor(pub.authors)}
             </p>
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pt-0.5">
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark border border-line/80 dark:border-lineDark">
-                <em>${pub.journal}</em>
-              </span>
+              ${journalLinks[pub.journal]
+                ? `<a href="${journalLinks[pub.journal]}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark border border-line/80 dark:border-lineDark hover:text-accent dark:hover:text-accentDark hover:border-accent/60 transition-colors"><em>${pub.journal}</em><span class="text-[10px] opacity-60">↗</span></a>`
+                : `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark border border-line/80 dark:border-lineDark"><em>${pub.journal}</em></span>`
+              }
               <span class="font-mono text-xs text-muted dark:text-mutedDark">${pub.year} · ${pub.details}</span>
             </div>
             <div class="flex flex-wrap items-center gap-2 pt-1.5">
@@ -1426,7 +1448,12 @@
       if (!pub) return;
       activePreviewPub = pub;
 
-      document.getElementById('previewVenue').textContent = pub.journal;
+      const venueEl = document.getElementById('previewVenue');
+      if (journalLinks[pub.journal]) {
+        venueEl.innerHTML = `<a href="${journalLinks[pub.journal]}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 hover:underline"><span>${pub.journal}</span><span class="text-[10px] opacity-70">↗</span></a>`;
+      } else {
+        venueEl.textContent = pub.journal;
+      }
       document.getElementById('previewYear').textContent = `${pub.year} · ${pub.details}`;
       document.getElementById('previewTitle').textContent = pub.title;
       document.getElementById('previewAuthors').innerHTML = highlightAuthor(pub.authors);
