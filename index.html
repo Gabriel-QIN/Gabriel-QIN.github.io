@@ -1063,6 +1063,7 @@
         title: 'PlantPTM: A deep-learning framework integrating protein language models with multi-view features for predicting diverse post-translational modification sites in plants',
         authors: 'Gensheng Dou†*, Kaiyuan Wang†, Zhaohui Qin†, Min Zhang, Wentian Zhang, Chunbo Miao, Junzhou Li*, Zhen Chen*',
         journal: 'Molecular Plant',
+        badge: { en: 'Cover Story', zh: '封面文章' },
         details: '19(10), 1979–1995',
         doi: 'https://doi.org/10.1016/j.molp.2026.08.002',
         server: 'https://ai4bio.online/PlantPTM',
@@ -1336,6 +1337,10 @@
                     ? `<a href="${journalLinks[pub.journal]}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-accent dark:text-accentDark border border-line dark:border-lineDark hover:border-accent/60 transition-colors"><span>${slide.accentLabel}</span><span class="text-[10px] opacity-70">↗</span></a>`
                     : `<span class="px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-accent dark:text-accentDark border border-line dark:border-lineDark">${slide.accentLabel}</span>`
                   }
+                  ${pub.badge
+                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-accent/10 dark:bg-accentDark/15 text-accent dark:text-accentDark border border-accent/30 dark:border-accentDark/35">${pub.badge[currentLang] || pub.badge.en}</span>`
+                    : ''
+                  }
                   <span class="font-mono text-xs text-muted dark:text-mutedDark">${pub.details}</span>
                 </div>
                 <h3 class="font-serif text-lg sm:text-xl font-semibold leading-snug text-ink dark:text-inkDark">
@@ -1443,6 +1448,10 @@
               ${journalLinks[pub.journal]
                 ? `<a href="${journalLinks[pub.journal]}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark border border-line/80 dark:border-lineDark hover:text-accent dark:hover:text-accentDark hover:border-accent/60 transition-colors"><em>${pub.journal}</em><span class="text-[10px] opacity-60">↗</span></a>`
                 : `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-surfaceSubtle dark:bg-surfaceSubtleDark text-ink dark:text-inkDark border border-line/80 dark:border-lineDark"><em>${pub.journal}</em></span>`
+              }
+              ${pub.badge
+                ? `<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-accent/10 dark:bg-accentDark/15 text-accent dark:text-accentDark border border-accent/30 dark:border-accentDark/35">${pub.badge[currentLang] || pub.badge.en}</span>`
+                : ''
               }
               <span class="font-mono text-xs text-muted dark:text-mutedDark">${pub.year} · ${pub.details}</span>
             </div>
