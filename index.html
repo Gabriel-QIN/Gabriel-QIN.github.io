@@ -485,6 +485,9 @@
             </div>
           </div>
 
+          <!-- Author marker legend -->
+          <p class="text-xs font-mono text-muted dark:text-mutedDark -mb-2" data-i18n="pub_author_legend"><sup class="text-accent dark:text-accentDark font-semibold">†</sup> Co-first author · <sup class="text-accent dark:text-accentDark font-semibold">*</sup> Corresponding author</p>
+
           <!-- Publications List -->
           <div id="pubList" class="divide-y divide-line dark:divide-lineDark"></div>
         </section>
@@ -901,6 +904,7 @@
         res_3_title: 'Biological Language Models',
         res_4_title: 'AI Agents for Biology',
         sec_publications: 'Selected Publications',
+        pub_author_legend: '<sup class="text-accent dark:text-accentDark font-semibold">†</sup> Co-first author · <sup class="text-accent dark:text-accentDark font-semibold">*</sup> Corresponding author',
         scholar_full: 'Full list on Google Scholar ↗',
         carousel_title: 'Featured Works',
         carousel_hint: 'Auto-playing · Swipe or click arrows',
@@ -982,6 +986,7 @@
         res_3_title: '生物语言模型',
         res_4_title: '生物科研智能体',
         sec_publications: '代表性论文',
+        pub_author_legend: '<sup class="text-accent dark:text-accentDark font-semibold">†</sup>共同第一作者 · <sup class="text-accent dark:text-accentDark font-semibold">*</sup>通讯作者',
         scholar_full: 'Google Scholar全部论文 ↗',
         carousel_title: '精选工作',
         carousel_hint: '自动轮播 · 左右滑动或点击切换',
@@ -1027,6 +1032,7 @@
       'Molecular Plant': 'https://www.cell.com/molecular-plant/home',
       'Trends in Biotechnology': 'https://www.cell.com/trends/biotechnology/home',
       'The New Phytologist': 'https://nph.onlinelibrary.wiley.com/journal/14698137',
+      'New Phytologist': 'https://nph.onlinelibrary.wiley.com/journal/14698137',
       'International Journal of Biological Macromolecules': 'https://www.sciencedirect.com/journal/international-journal-of-biological-macromolecules',
       'Briefings in Bioinformatics': 'https://academic.oup.com/bib'
     };
@@ -1037,7 +1043,7 @@
         year: 2026,
         categories: ['protein-design', 'protein-engineering'],
         title: 'Simplifying in silico protein evolution with minimal screening by unZipro',
-        authors: 'Z. Qin, S. Zhao, Z. Deng, X. Si, C. Xing, Z. Zhang, Y. Zhang, X. Han, J. Zhang, Z. Chen',
+        authors: 'Zhaohui Qin†, Sanzeng Zhao†, Zhaolong Deng†, Xiaomin Si†, Cheng Xing, Zhenfei Zhang, Yumeng Zhang, Xueying Han, Jindong Zhang, Yang Chen, Xiaoyi Liu, Jinhui Li, Lei Fu, Liyuan You, James W. Murray, Huiyun Liu, Huifang Li, Chengwei Li, Song Wu, Junzhou Li, Zhen Chen*, Jiangning Song*, Daowen Wang*, Xiang Ji*',
         journal: 'Molecular Cell',
         details: '86(20), 4183–4199.e12',
         doi: 'https://doi.org/10.1016/j.molcel.2026.08.028',
@@ -1048,14 +1054,14 @@
           'Achieves high hit rates across diverse enzyme and functional protein engineering tasks with minimal experimental screening.',
           'Provides an accessible, end-to-end public web server hosted at ZLab (ai4bio.online/unZipro) and open-source PyTorch code.'
         ],
-        bibtex: `@article{qin2026unzipro,\n  title={Simplifying in silico protein evolution with minimal screening by unZipro},\n  author={Qin, Zhaohui and Zhao, S. and Deng, Z. and Si, X. and Xing, C. and Zhang, Z. and Zhang, Y. and Han, X. and Zhang, J. and Chen, Zhen},\n  journal={Molecular Cell},\n  volume={86},\n  number={20},\n  pages={4183--4199.e12},\n  year={2026},\n  doi={10.1016/j.molcel.2026.08.028}\n}`
+        bibtex: `@article{qin2026unzipro,\n  title={Simplifying in silico protein evolution with minimal screening by unZipro},\n  author={Qin, Zhaohui and Zhao, Sanzeng and Deng, Zhaolong and Si, Xiaomin and Xing, Cheng and Zhang, Zhenfei and Zhang, Yumeng and Han, Xueying and Zhang, Jindong and Chen, Yang and Liu, Xiaoyi and Li, Jinhui and Fu, Lei and You, Liyuan and Murray, James W. and Liu, Huiyun and Li, Huifang and Li, Chengwei and Wu, Song and Li, Junzhou and Chen, Zhen and Song, Jiangning and Wang, Daowen and Ji, Xiang},\n  journal={Molecular Cell},\n  volume={86},\n  number={20},\n  pages={4183--4199.e12},\n  year={2026},\n  doi={10.1016/j.molcel.2026.08.028}\n}`
       },
       {
         id: 'plantptm-2026',
         year: 2026,
         categories: ['function-prediction'],
         title: 'PlantPTM: A deep-learning framework integrating protein language models with multi-view features for predicting diverse post-translational modification sites in plants',
-        authors: 'G. Dou, K. Wang, Z. Qin, M. Zhang, W. Zhang, C. Miao, J. Li, Z. Chen',
+        authors: 'Gensheng Dou†*, Kaiyuan Wang†, Zhaohui Qin†, Min Zhang, Wentian Zhang, Chunbo Miao, Junzhou Li*, Zhen Chen*',
         journal: 'Molecular Plant',
         details: '19(10), 1979–1995',
         doi: 'https://doi.org/10.1016/j.molp.2026.08.002',
@@ -1072,7 +1078,7 @@
         year: 2026,
         categories: ['reviews', 'genome-editing'],
         title: 'AI sheds new light on genome editing',
-        authors: 'Z. Qin, Z. Deng, C. Li, D. Wang, X. Ji, Z. Chen',
+        authors: 'Zhaohui Qin†, Zhaolong Deng†, Chengwei Li, Daowen Wang, Xiang Ji*, Zhen Chen*',
         journal: 'Trends in Biotechnology',
         details: '44(3), 696–709',
         doi: 'https://doi.org/10.1016/j.tibtech.2025.07.011',
@@ -1081,29 +1087,30 @@
           'Synthesizes AI advances across Cas protein mining, base/prime editing efficiency prediction, and rational editor design.',
           'Outlines future opportunities for autonomous AI agents in closed-loop genome editing.'
         ],
-        bibtex: `@article{qin2026genome,\n  title={AI sheds new light on genome editing},\n  author={Qin, Zhaohui and Deng, Z. and Li, C. and Wang, D. and Ji, X. and Chen, Zhen},\n  journal={Trends in Biotechnology},\n  volume={44},\n  number={3},\n  pages={696--709},\n  year={2026},\n  doi={10.1016/j.tibtech.2025.07.011}\n}`
+        bibtex: `@article{qin2026genome,\n  title={AI sheds new light on genome editing},\n  author={Qin, Zhaohui and Deng, Zhaolong and Li, Chengwei and Wang, Daowen and Ji, Xiang and Chen, Zhen},\n  journal={Trends in Biotechnology},\n  volume={44},\n  number={3},\n  pages={696--709},\n  year={2026},\n  doi={10.1016/j.tibtech.2025.07.011}\n}`
       },
       {
         id: 'newphytol-2026',
         year: 2026,
         categories: ['genome-editing'],
-        title: 'Efficient homologous replacement and deletion of large genomic fragments in plants',
-        authors: 'Z. Zhang, Z. Qin, et al.',
-        journal: 'The New Phytologist',
-        details: '252(1), 209',
-        summary: 'Demonstrates high-efficiency homologous replacement and targeted deletion of large genomic fragments in plants (TJ-PE), expanding precision crop genome engineering capabilities.',
+        title: 'Efficient homologous replacement and deletion of large genomic fragments through template-jumping prime editing in rice',
+        authors: 'Huixia Liu†, Yu Wang†, Shuhui Guan†, Zhenfei Zhang, Zhaohui Qin, Dan Zhao, Fei Li, Min Zhang, Wentian Zhang, Yanxiu Du, Junzhou Li, Zhen Chen*, Chunbo Miao*',
+        journal: 'New Phytologist',
+        details: '252(1), 209–221',
+        doi: 'https://doi.org/10.1111/nph.71470',
+        summary: 'Demonstrates high-efficiency homologous replacement and targeted deletion of large genomic fragments in rice (TJ-PE), expanding precision crop genome engineering capabilities.',
         highlights: [
-          'Enables precise manipulation of kilobase-scale genomic loci in plant systems.',
+          'Enables precise manipulation of kilobase-scale genomic loci in rice.',
           'Contributes computational design and genomic analysis for large-fragment genome editing.'
         ],
-        bibtex: `@article{zhang2026newphytol,\n  title={Efficient homologous replacement and deletion of large genomic fragments in plants},\n  author={Zhang, Zhenfei and Qin, Zhaohui and others},\n  journal={The New Phytologist},\n  volume={252},\n  number={1},\n  pages={209},\n  year={2026}\n}`
+        bibtex: `@article{liu2026newphytol,\n  title={Efficient homologous replacement and deletion of large genomic fragments through template-jumping prime editing in rice},\n  author={Liu, Huixia and Wang, Yu and Guan, Shuhui and Zhang, Zhenfei and Qin, Zhaohui and Zhao, Dan and Li, Fei and Zhang, Min and Zhang, Wentian and Du, Yanxiu and Li, Junzhou and Chen, Zhen and Miao, Chunbo},\n  journal={New Phytologist},\n  volume={252},\n  number={1},\n  pages={209--221},\n  year={2026},\n  doi={10.1111/nph.71470}\n}`
       },
       {
         id: 'slam-2024',
         year: 2024,
         categories: ['function-prediction'],
         title: 'SLAM: Structure-aware lysine β-hydroxybutyrylation prediction with protein language model',
-        authors: 'Z. Qin, H. Liu, P. Zhao, K. Wang, H. Ren, C. Miao, J. Li, Y.Z. Chen, Z. Chen',
+        authors: 'Zhaohui Qin†, Huixia Liu†, Pei Zhao, Kaiyuan Wang, Haoran Ren, Chunbo Miao, Junzhou Li*, Yong-Zi Chen*, Zhen Chen*',
         journal: 'International Journal of Biological Macromolecules',
         details: '280, 135741',
         doi: 'https://doi.org/10.1016/j.ijbiomac.2024.135741',
@@ -1114,14 +1121,14 @@
           'Outperforms sequence-only baselines by fusing AlphaFold-predicted 3D geometry with PLM features.',
           'Released with open-source PyTorch code on GitHub and a public prediction server.'
         ],
-        bibtex: `@article{qin2024slam,\n  title={SLAM: Structure-aware lysine $\\beta$-hydroxybutyrylation prediction with protein language model},\n  author={Qin, Zhaohui and Liu, H. and Zhao, P. and Wang, K. and Ren, H. and Miao, C. and Li, J. and Chen, Y.Z. and Chen, Zhen},\n  journal={International Journal of Biological Macromolecules},\n  volume={280},\n  pages={135741},\n  year={2024},\n  doi={10.1016/j.ijbiomac.2024.135741}\n}`
+        bibtex: `@article{qin2024slam,\n  title={SLAM: Structure-aware lysine $\\beta$-hydroxybutyrylation prediction with protein language model},\n  author={Qin, Zhaohui and Liu, Huixia and Zhao, Pei and Wang, Kaiyuan and Ren, Haoran and Miao, Chunbo and Li, Junzhou and Chen, Yong-Zi and Chen, Zhen},\n  journal={International Journal of Biological Macromolecules},\n  volume={280},\n  pages={135741},\n  year={2024},\n  doi={10.1016/j.ijbiomac.2024.135741}\n}`
       },
       {
         id: 'bib-review-2024',
         year: 2024,
         categories: ['reviews'],
         title: 'Current computational tools for protein lysine acylation site prediction',
-        authors: 'Z. Qin, et al.',
+        authors: 'Zhaohui Qin†, Haoran Ren†, Pei Zhao†, Kaiyuan Wang, Huixia Liu, Chunbo Miao, Yanxiu Du, Junzhou Li*, Liuji Wu*, Zhen Chen*',
         journal: 'Briefings in Bioinformatics',
         details: '25(6), bbae469',
         doi: 'https://doi.org/10.1093/bib/bbae469',
@@ -1130,14 +1137,14 @@
           'Catalogs feature engineering, deep architectures, and benchmark datasets across lysine acylation types.',
           'Highlights the emerging impact of structural information and protein language models.'
         ],
-        bibtex: `@article{qin2024acylation,\n  title={Current computational tools for protein lysine acylation site prediction},\n  author={Qin, Zhaohui and others},\n  journal={Briefings in Bioinformatics},\n  volume={25},\n  number={6},\n  pages={bbae469},\n  year={2024},\n  doi={10.1093/bib/bbae469}\n}`
+        bibtex: `@article{qin2024acylation,\n  title={Current computational tools for protein lysine acylation site prediction},\n  author={Qin, Zhaohui and Ren, Haoran and Zhao, Pei and Wang, Kaiyuan and Liu, Huixia and Miao, Chunbo and Du, Yanxiu and Li, Junzhou and Wu, Liuji and Chen, Zhen},\n  journal={Briefings in Bioinformatics},\n  volume={25},\n  number={6},\n  pages={bbae469},\n  year={2024},\n  doi={10.1093/bib/bbae469}\n}`
       },
       {
         id: 'resnetkhib-2023',
         year: 2023,
         categories: ['function-prediction'],
         title: 'ResNetKhib: a novel cell type-specific tool for predicting lysine 2-hydroxyisobutylation sites via transfer learning',
-        authors: 'X. Jia, P. Zhao, F. Li, Z. Qin, H. Ren, J. Li, C. Miao, Q. Zhao, T. Akutsu, G. Dou, Z. Chen',
+        authors: 'Xiaoti Jia†, Pei Zhao†, Fuyi Li†, Zhaohui Qin, Haoran Ren, Junzhou Li, Chunbo Miao, Quanzhi Zhao, Tatsuya Akutsu, Gensheng Dou*, Zhen Chen*, Jiangning Song*',
         journal: 'Briefings in Bioinformatics',
         details: '24(2), bbad063',
         doi: 'https://doi.org/10.1093/bib/bbad063',
@@ -1146,7 +1153,7 @@
           'Addresses small-sample cell type-specific PTM prediction via cross-dataset transfer learning.',
           'Demonstrates robust generalization across mammalian and plant species.'
         ],
-        bibtex: `@article{jia2023resnetkhib,\n  title={ResNetKhib: a novel cell type-specific tool for predicting lysine 2-hydroxyisobutylation sites via transfer learning},\n  author={Jia, X. and Zhao, P. and Li, F. and Qin, Zhaohui and Ren, H. and Li, J. and Miao, C. and Zhao, Q. and Akutsu, T. and Dou, G. and Chen, Zhen},\n  journal={Briefings in Bioinformatics},\n  volume={24},\n  number={2},\n  pages={bbad063},\n  year={2023},\n  doi={10.1093/bib/bbad063}\n}`
+        bibtex: `@article{jia2023resnetkhib,\n  title={ResNetKhib: a novel cell type-specific tool for predicting lysine 2-hydroxyisobutylation sites via transfer learning},\n  author={Jia, Xiaoti and Zhao, Pei and Li, Fuyi and Qin, Zhaohui and Ren, Haoran and Li, Junzhou and Miao, Chunbo and Zhao, Quanzhi and Akutsu, Tatsuya and Dou, Gensheng and Chen, Zhen and Song, Jiangning},\n  journal={Briefings in Bioinformatics},\n  volume={24},\n  number={2},\n  pages={bbad063},\n  year={2023},\n  doi={10.1093/bib/bbad063}\n}`
       }
     ];
 
@@ -1276,10 +1283,15 @@
        5. Publications Rendering (Featured Carousel + Luka Clean Rows)
        ========================================================================= */
     function highlightAuthor(authorsStr) {
-      return authorsStr.replace(
-        /Z\. Qin/g,
-        '<strong class="font-semibold text-ink dark:text-inkDark underline decoration-accent/50 dark:decoration-accentDark/50 underline-offset-2">Z. Qin</strong>'
-      );
+      return authorsStr
+        .replace(
+          /Zhaohui Qin|Z\. Qin/g,
+          '<strong class="font-semibold text-ink dark:text-inkDark underline decoration-accent/50 dark:decoration-accentDark/50 underline-offset-2">$&</strong>'
+        )
+        .replace(
+          /([†*]+)/g,
+          '<sup class="text-accent dark:text-accentDark font-semibold ml-0.5">$1</sup>'
+        );
     }
 
     function renderCarousel() {
